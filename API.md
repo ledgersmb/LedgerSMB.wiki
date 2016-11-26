@@ -14,4 +14,4 @@ In general, the API should support the following functionalities:
 * Creation of a new element
 * Listing of existing elements, optionally
   * limited by search parameters
-* Transitioning through the [document state transition diagram](doc-states)
+* Transitioning through the [document state transition diagram](Document states)
