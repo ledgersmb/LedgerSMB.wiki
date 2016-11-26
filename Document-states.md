@@ -8,6 +8,16 @@ The states `Reposted` and `Voided` and the associated state transitions don't ap
 
 ## Transition descriptions
 
+### Create
+
+### Save
+
+### Edit
+
+### Delete
+
+### Post
+
 ### Void/Reverse
 Serves to nullify the effect of a previous financial transaction. `Void` applies to AR/AP transactions whereas `Reverse` applies to GL and payment transactions.
 
