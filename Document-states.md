@@ -6,9 +6,16 @@ The schema below describes the document state transitions for all system objects
 
 The states `Reposted` and `Voided` and the associated state transitions don't apply to non-financial-transaction elements. The `Posted` state should be considered `Approved` for non-financial-transaction elements.
 
-The `Void` state transition affects the state of the current transaction *and* generates a new transaction, which explains the `Void` state transition from the initial state.
+## Transition descriptions
 
-The `Repost` state transition affects the state of the current transaction *and* generates two new transactions; one voiding transaction and a reposting transaction, which explains the two state transitions from the initial state.
+### Void/Reverse
+Serves to nullify the effect of a previous financial transaction. `Void` applies to AR/AP transactions whereas `Reverse` applies to GL and payment transactions.
+
+This state transition affects the state of the current transaction *and* generates a new transaction, which explains the `Void` state transition from the initial state.
+
+### Repost
+
+This state transition affects the state of the current transaction *and* generates two new transactions; one voiding transaction and a reposting transaction, which explains the two state transitions from the initial state.
 
 ## Approval
 
