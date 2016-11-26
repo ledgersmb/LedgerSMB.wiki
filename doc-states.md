@@ -1,3 +1,5 @@
+# Document states and state transitions
+
 The schema below describes the document state transitions for all system objects.
 
 ![](https://raw.githubusercontent.com/ledgersmb/LedgerSMB/master/doc/document-states.png)
