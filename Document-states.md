@@ -6,24 +6,37 @@ The schema below describes the document state transitions for all system objects
 
 The states `Reposted` and `Voided` and the associated state transitions don't apply to non-financial-transaction elements. The `Posted` state should be considered `Approved` for non-financial-transaction elements.
 
+## State descriptions
+
+
+
 ## Transition descriptions
 
 ### Create
+From the initial state, creates a new empty document into a locked state.
+
+### Copy-to-new
+From the initial state, creates a new document based on the content of an existing document into a locked state.
 
 ### Save
+Stores a document, releasing its locked state, into a Saved state. Next actions can be to post, delete or edit the document.
 
 ### Edit
+From a Saved state, reserves a document for editing by bringing the document in a locked state.
 
 ### Delete
+From a Saved state, moves a document into the Deleted state, thereby making it hidden from regular reports.
 
 ### Post
+From a Saved state, moves the document into the Posted state, thereby including it in regular (financial) reports.
 
 ### Void/Reverse
-Serves to nullify the effect of a previous financial transaction. `Void` applies to AR/AP transactions whereas `Reverse` applies to GL and payment transactions.
+Nullifies the effect of a current financial transaction by creating a new document - from the initial state directly into the Posted state. `Void` applies to AR/AP transactions whereas `Reverse` applies to GL and payment transactions.
 
 This state transition affects the state of the current transaction *and* generates a new transaction, which explains the `Void` state transition from the initial state.
 
 ### Repost
+Nullifies the effect of the current financial transaction by creating a new document - as Void does - as well as a new document based on the current document - as Copy-to-new does. The current and the voiding document are hidden, removing them from regular reports.
 
 This state transition affects the state of the current transaction *and* generates two new transactions; one voiding transaction and a reposting transaction, which explains the two state transitions from the initial state.
 
