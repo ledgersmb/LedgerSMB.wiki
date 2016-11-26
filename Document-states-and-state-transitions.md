@@ -14,7 +14,7 @@ The state transitions
 * Void
 * Repost
 
-may be subject to approval (through workflow configuration) to enforce peer review.
+may be subject to approval (through workflow configuration) to enforce peer review. Because of that, approval isn't a state in the document's state diagram.
 
 ## Non-approval
 
