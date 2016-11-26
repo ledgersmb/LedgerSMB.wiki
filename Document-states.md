@@ -8,7 +8,25 @@ The states `Reposted` and `Voided` and the associated state transitions don't ap
 
 ## State descriptions
 
+### Locked
+The document is locked for editing by a user. Financial documents in this state *can't* be included in reports.
 
+### Saved
+The document has not been claimed for editing. Documents are expected to pass through this state, not remain in it indefinitely. Financial documents in this state *can* be included in reports (but are excluded by default).
+
+### Posted
+The document has been reviewed and approved; in case of a financial document, the document has been included in the regular financial reports.
+
+### Deleted
+The document was not deemed suitable. Further editing isn't desirable. A financial document in this state is excluded from all reports (by default).
+
+### Voided
+The document's financial effects have been reversed way of posting of another document. Both the current document *and* the other (voiding) document are included in all financial reports as regular transactions.
+
+### Reposted
+The document's financial effects have been reversed by way of posting another document - like the Voided state. Additionally, similar (adjusted) financial effects may have been re-introduced by way a third document created initially into the Locked state for editing. This third document may or may not have ended up being posted.
+
+The current document and its voiding counterpart are excluded from all reports (by default) the same way as documents in the Deleted state.
 
 ## Transition descriptions
 
@@ -37,6 +55,8 @@ This state transition affects the state of the current transaction *and* generat
 
 ### Repost
 Nullifies the effect of the current financial transaction by creating a new document - as Void does - as well as a new document based on the current document - as Copy-to-new does. The current and the voiding document are hidden, removing them from regular reports.
+
+The replacing document is created into the locked state, essentially restarting the state transition diagram. There are no guarantees that the replacing document will be posted into the balance sheet.
 
 This state transition affects the state of the current transaction *and* generates two new transactions; one voiding transaction and a reposting transaction, which explains the two state transitions from the initial state.
 
