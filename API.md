@@ -86,3 +86,12 @@ PUT    -->   Save the provided object data
 PATCH  -->   Run the provided RPC command
 DELETE -->   Delete the resource (highly unlikely to be used in LedgerSMB)
 ```
+The DELETE *method* is highly unlikely to be used, because state transitions are triggered through the PATCH method, which includes the `delete` *state transition*.
+
+
+## Relation between document states and allowable HTTP verbs
+
+Note that this section specifically applies to "HTTP verbs (object as a target)".
+
+The PUT method strictly applies to resources of which the document is in a Locked state. The DELETE method isn't expected to be 
+
