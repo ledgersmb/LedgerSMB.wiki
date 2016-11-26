@@ -76,7 +76,7 @@ where `gl/` and `actors/` are the modules the collections belong to.
 ```
 GET    -->   (with search parameters) Retrieve a (subset) of objects in the collection
 POST   -->   Create a new object in the collection
-
+```
 
 ### Mapping of HTTP verbs (object as a target)
 ```
