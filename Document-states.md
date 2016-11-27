@@ -84,6 +84,9 @@ The state transitions
 
 may be subject to approval (through workflow configuration) to enforce peer review. Because of that, approval isn't a state in the document's state diagram.
 
+Note: In order to prevent one user from editing the transaction while another user is reviewing that (set of) transaction(s), resulting in a non-reviewed transaction to be posted (a concern of Chris's), additional measures are required. Making state transitions an RPC call with an argument which identifies the transaction in the state it was at the time of starting the review allows us to reject the state transition if the transaction is no longer in that state.
+
+
 ## Non-approval
 
 When peer review isn't desired, the difference between the `Saved` and `Posted` states is irrelevant in the presence of a `Repost` state transition. Configuration may combine these into a single `Post` state transition.
