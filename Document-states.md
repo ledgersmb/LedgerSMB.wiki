@@ -60,6 +60,9 @@ From a Saved state, moves a document into the Deleted state, thereby making it h
 ### Post
 From a Saved state, moves the document into the Posted state, thereby including it in regular (financial) reports.
 
+### Post/Reposted
+From a Saved state, moves the document into the Posted/Reposted state for transactions which sprung to life as a consequence of the Repost state transition.
+
 ### Void/Reverse
 Nullifies the effect of a current financial transaction by creating a new document - from the initial state directly into the Posted state. `Void` applies to AR/AP transactions whereas `Reverse` applies to GL and payment transactions.
 
