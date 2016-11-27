@@ -15,18 +15,30 @@ The document is locked for editing by a user. Financial documents in this state 
 The document has not been claimed for editing. Documents are expected to pass through this state, not remain in it indefinitely. Financial documents in this state *can* be included in reports (but are excluded by default).
 
 ### Posted
-The document has been reviewed and approved; in case of a financial document, the document has been included in the regular financial reports.
+The document has been reviewed and approved; in case of a financial document, the document has been included in the regular financial reports. Contrary to a document in the Posted/Reposted state, a document in the plain Posted state doesn't have an associated document.
 
 ### Deleted
 The document was not deemed suitable. Further editing isn't desirable. A financial document in this state is excluded from all reports (by default).
 
 ### Voided
-The document's financial effects have been reversed way of posting of another document. Both the current document *and* the other (voiding) document are included in all financial reports as regular transactions.
+The document's financial effects have been reversed by way of posting of another document in the Voiding state. Both the current document *and* the other (voiding) document are included in all financial reports as regular transactions.
+
+### Voiding/Voided
+The document's financial effects reverse those of another document. The associated document has a Voided state. ('Voided' is an annotation of the Voiding state indicating the state of the associated document.)
 
 ### Reposted
 The document's financial effects have been reversed by way of posting another document - like the Voided state. Additionally, similar (adjusted) financial effects may have been re-introduced by way a third document created initially into the Locked state for editing. This third document may or may not have ended up being posted.
 
 The current document and its voiding counterpart are excluded from all reports (by default) the same way as documents in the Deleted state.
+
+### Voiding/Reposted
+This document's financial effects reverse those of another document. The associated document has a Reposted state.
+('Reposted' is an annotation of the Voiding state indicating the state of the associated document.)
+
+### Posted/Reposted
+This document supersedes an earlier document for which the financial effects have been undone; the associated document is in a Reposted state.
+('Reposted' is an annotation of the Voiding state indicating the state of the associated document.)
+
 
 ## Transition descriptions
 
