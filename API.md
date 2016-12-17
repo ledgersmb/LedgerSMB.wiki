@@ -22,7 +22,7 @@ In general, the API should support the following functionalities:
 
 ## Non-goals
 
-(todo)
+* An exact description of the protocol (headers, etc)
 
 ## Assumptions
 
