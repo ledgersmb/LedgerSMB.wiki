@@ -43,8 +43,14 @@ Properties generally considered to be part of a REST api which can easily be re-
 * Searching objects with specific properties through the collection URI with a query string
 
 ### not REST
+
+#### State transitions
 The part where a REST api doesn't work well is in the application of the state transitions: The state transitions should *not* include any changes to a document other than the transition of state. Even more: *only* documents in the Locked state can be edited (as in: receive new content or have existing content 'replaced').
 To this extent, it's not logical to use a REST type api to model the state transitions: the server would need to verify that nothing in the document changed except the document state. Instead, it's much more efficient to invoke an RPC call, identifying the document and the desired state transition. Done this way, the server only needs to verify the state transition's prerequisites (such as document state).
+
+#### Derived documents
+The application supports many cases where documents don't change state (saved->posted), but where one document is derived from another (e.g. order->shipment, shipment->invoice). By implementing the logic to derive one document from another server-side, there is no need for clients to "understand" both document types (for the purpose of creation).
+
 
 ## URI schema
 
