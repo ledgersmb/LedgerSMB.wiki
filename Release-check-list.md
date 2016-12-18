@@ -5,22 +5,22 @@ When working toward a non-patch release, it's practical to use an issue to track
 ```plain
 # General preparation
 
-[ ] Create the .0 release milestone
-[ ] Assign the known issues to the release milestone
-[ ] Make an announcement on the users, development and announcement lists for translators to become aware of the imminent release
-[ ] Create one or more RC releases
-[ ] Fix blocking findings
-[ ] Update README.md
-[ ] Create installation documentation on ledgersmb.org
+* [ ] Create the .0 release milestone
+* [ ] Assign the known issues to the release milestone
+* [ ] Make an announcement on the users, development and announcement lists for translators to become aware of the imminent release
+* [ ] Create one or more RC releases
+* [ ] Fix blocking findings
+* [ ] Update README.md
+* [ ] Create installation documentation on ledgersmb.org
 
 # Just before release
 
-[ ] Include the new release on the ledgersmb.org front page
-[ ] Update the roadmap on ledgersmb.org
-[ ] Update the wikipedia page to include the new release
+* [ ] Include the new release on the ledgersmb.org front page
+* [ ] Update the roadmap on ledgersmb.org
+* [ ] Update the wikipedia page to include the new release
 
 
 Last step:
-[ ] Execute the final release procedure as with a regular (patch) release (but use a different release announcement text)
+* [ ] Execute the final release procedure as with a regular (patch) release (but use a different release announcement text)
 
 ```
