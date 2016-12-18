@@ -17,10 +17,11 @@ When working toward a non-patch release, it's practical to use an issue to track
 
 * [ ] Include the new release on the ledgersmb.org front page
 * [ ] Update the roadmap on ledgersmb.org
-* [ ] Update the wikipedia page to include the new release
+* [ ] Review installation instructions on ledgersmb.org
+* [ ] Review README.md
 
+# Last step:
 
-Last step:
 * [ ] Execute the final release procedure as with a regular (patch) release (but use a different release announcement text)
-
+* [ ] Update the wikipedia page to include the new release (and remove the old!)
 ```
