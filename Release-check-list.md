@@ -12,6 +12,7 @@ When working toward a non-patch release, it's practical to use an issue to track
 * [ ] Fix blocking findings
 * [ ] Update README.md
 * [ ] Create installation documentation on ledgersmb.org
+* [ ] Create upgrade documentation on ledgersmb.org
 
 # Just before release
 
@@ -19,9 +20,16 @@ When working toward a non-patch release, it's practical to use an issue to track
 * [ ] Update the roadmap on ledgersmb.org
 * [ ] Review installation instructions on ledgersmb.org
 * [ ] Review README.md
+* [ ] Update the release date of the minor series in Changelog
 
 # Last step:
 
 * [ ] Execute the final release procedure as with a regular (patch) release (but use a different release announcement text)
 * [ ] Update the wikipedia page to include the new release (and remove the old!)
+
+# Post release steps:
+
+* [ ] Update the screenshots
+  * [ ] Sourceforge
+  * [ ] ledgersmb.org
 ```
