@@ -45,8 +45,17 @@ Properties generally considered to be part of a REST api which can easily be re-
 ### not REST
 
 #### State transitions
-The part where a REST api doesn't work well is in the application of the state transitions: The state transitions should *not* include any changes to a document other than the transition of state. Even more: *only* documents in the Locked state can be edited (as in: receive new content or have existing content 'replaced').
-To this extent, it's not logical to use a REST type api to model the state transitions: the server would need to verify that nothing in the document changed except the document state. Instead, it's much more efficient to invoke an RPC call, identifying the document and the desired state transition. Done this way, the server only needs to verify the state transition's prerequisites (such as document state).
+The part where a REST api doesn't work well is in the application of the state transitions: Whereas often times a document will change state from saved to posted on its own, there are multiple scenarios where documents have to change states in groups:
+ * An invoice with its payments entered on invoice creation
+ * A voiding invoice with the 'payment' transaction marking voided and voiding paid
+ * A reposted transaction, marking voided and voiding paid and posting the copy
+ * (and possibly others)
+
+As demonstrated, the changing of status of a transaction is not an operation on the level of a single data object; instead, it's an action that groups/affects multiple transactions.
+
+This being the case, the conclusion must be that transitions should *not* include any changes to a document other than the transition of state. Even more: *only* documents in the `Locked` state can be edited through a REST like protocol (as in: receive new content or have existing content 'replaced'), as long as such editing doesn't lead to a state transition.
+
+To this extent, it's not logical to use a REST type API to model state transitions: the indirect effect on the state of other objects does not belong in a REST api. Instead, it's much more logical to invoke an RPC call, identifying the document(s) and invoking the desired state transition. Done this way, the server only needs to verify allowable  state transitions.
 
 #### Derived documents
 The application supports many cases where documents don't change state (saved->posted), but where one document is derived from another (e.g. order->shipment, shipment->invoice). By implementing the logic to derive one document from another server-side, there is no need for clients to "understand" both document types (for the purpose of creation).
