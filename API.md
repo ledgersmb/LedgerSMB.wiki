@@ -60,6 +60,9 @@ To this extent, it's not logical to use a REST type API to model state transitio
 #### Derived documents
 The application supports many cases where documents don't change state (saved->posted), but where one document is derived from another (e.g. order->shipment, shipment->invoice). By implementing the logic to derive one document from another server-side, there is no need for clients to "understand" both document types (for the purpose of creation).
 
+#### Document groups
+The idea of document groups changing state together, might not be restricted to financial transactions: consider multiple exclusive offers having been made to a client. When one gets accepted, the others  - by virtue of exclusiveness - change to a 'closed' state. (This scenario is much less likely to get built into LedgerSMB than the scenario with the grouped financial transactions.)
+
 
 ## URI schema
 
