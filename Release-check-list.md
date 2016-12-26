@@ -3,6 +3,15 @@
 When working toward a non-patch release, it's practical to use an issue to track the progress of the release. Copying the following check list as an initial proposal helps structure the process. A good time to start with this check list is after branching the stable branch off of `master` as that marks the last phase of stabilization.
 
 ```plain
+# Post-Beta
+
+* [ ] Create stabilization branch
+* [ ] Update the version number of the 'master' branch:
+  * [ ] In setup.pm, add support to create databases of the version that 'master' becomes
+  * [ ] In LedgerSMB.pm, increase the $VERSION variable
+  * [ ] In LedgerSMB::Form, increase the $VERSION variable
+  * [ ] In tools/starman.psgi, adjust the version-check regex
+
 # General preparation
 
 * [ ] Create the .0 release milestone
