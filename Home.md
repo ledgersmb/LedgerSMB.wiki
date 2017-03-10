@@ -4,4 +4,4 @@ The wiki is a place for developers to store their in-progress documents for publ
 
 Currently, we have these topics of on-going discussion:
 
-* [API design and structure](API)
+* [Web API design and structure](API)
