@@ -23,6 +23,8 @@ I start working on that..  I have a validation project from the Norwegian implem
 Started as a question 12. mars 2017 on https://vector.im/develop/#/room/#ledgersmb:matrix.org (slightly edited).
 * hasorli; ehuelsmann: Do you have experience with http://www.peppol.eu/  and eInvoicing ?
 * Yves; hasorli: Looks to me like OpenBusiness we were discussing last summer.
-* ehuelsmann; hasorli: we just implemented iso20022; I think it makes sense to move to these standards as they are adopted by the EU.
+* ehuelsmann; hasorli: we just [implemented](https://github.com/ledgersmb/LedgerSMB/search?utf8=%E2%9C%93&q=iso20022) [iso20022](https://en.wikipedia.org/wiki/ISO_20022); I think it makes sense to move to these standards as they are adopted by the EU.
 * hasorli; ehuelsmann: "governments all over EU are starting to require it "  It`s already a requirement in Norway. The result of that is that the private sector are up an running, and push other private companies to implement it.
 * ehuelsmann: I suggest try to find common ground between Chris's efforts and the efforts required to get the standard implemented from the client perspective (the component which connects to the gateway)
+
+ 
