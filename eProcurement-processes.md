@@ -3,12 +3,12 @@
 
 ## Goals
 
-The intent is to have full eProcurement based on PEPPOL Business Interoperability Specifications (BIS) and derivates for LedgerSMB, eventually. 
+The intent is to have [full eProcurement](http://www.peppol.eu/peppol_elements/-transport-infrastructure) based on [PEPPOL Business Interoperability Specifications (BIS) (v2-mandatory)](http://www.peppol.eu/ressource-library/technical-specifications/post-award/mandatory) and derivates for LedgerSMB, eventually. 
  
-* e-Invoices
-* e-Despatch Advices
-* e-Orders
-* e-Catalogues
+* [e-Invoices](http://www.peppol.eu/peppol_elements/einvoicing)
+* e-Dispatch Advices
+* [e-Orders](http://www.peppol.eu/peppol_elements/eordering)
+* [e-Catalogues](http://www.peppol.eu/peppol_elements/ecatalogue)
 
 
 
