@@ -1,0 +1,1 @@
+PEPPOL Business Interoperability Specifications (BIS) which are typically exchanged in post-award eProcurement processes: e-Catalogues, e-Orders, e-Despatch Advices and e-Invoices.
