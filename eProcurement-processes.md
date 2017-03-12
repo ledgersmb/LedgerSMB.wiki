@@ -10,7 +10,9 @@ The intent is to have [full eProcurement](http://www.peppol.eu/peppol_elements/-
 * [e-Orders](http://www.peppol.eu/peppol_elements/eordering)
 * [e-Catalogues](http://www.peppol.eu/peppol_elements/ecatalogue)
 
-
+##Norway
+* [e-Invoices creditnote](https://vefa.difi.no/ehf/guide/invoice-and-creditnote/2.0/en/)
+* [vefa-validator](https://github.com/difi/vefa-validator)
 
 validation portal
 test data sets
