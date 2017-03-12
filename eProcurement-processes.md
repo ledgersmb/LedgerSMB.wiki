@@ -17,10 +17,9 @@ The intent is to have [full eProcurement](http://www.peppol.eu/peppol_elements/-
 validation portal
 test data sets
 
-How to fit it into the application in all its aspects.
+##How to fit it into the application in all its aspects.
 (Ui, code integration, other aspects)
 
-I start working on that..  I have a validation project from the Norwegian implementation.
 ## Kick off 
 Started as a question 12. mars 2017 on https://vector.im/develop/#/room/#ledgersmb:matrix.org (slightly edited).
 * hasorli; ehuelsmann: Do you have experience with http://www.peppol.eu/  and eInvoicing ?
