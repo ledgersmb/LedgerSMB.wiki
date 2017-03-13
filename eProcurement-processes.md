@@ -27,6 +27,7 @@ test data sets
 ##Resources
 http://ubl.xml.org/   OASIS UBL (ISO/IEC 19845) International Standard.
 http://www.cenbii.eu/  CEN Workshop on Business Interoperability Interfaces for public procurement in Europe
+http://ublready.com/get-started-guide
 https://en.wikipedia.org/wiki/Schematron
 
 UBL-based electronic orders in Odoo
