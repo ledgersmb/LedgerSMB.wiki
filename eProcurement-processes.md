@@ -34,6 +34,8 @@ http://www.akretion.com/blog/akretion-adds-support-for-the-import-of-e-fff-invoi
 
 Kode: https://github.com/OCA/account-invoicing/pull/122
 
+Cross Industry Invoice (CII)  http://tfig.unece.org/contents/cross-industry-invoice-cii.htm
+
 ## Kick off 
 Started as a question 12. mars 2017 on https://vector.im/develop/#/room/#ledgersmb:matrix.org (slightly edited).
 * hasorli; ehuelsmann: Do you have experience with http://www.peppol.eu/  and eInvoicing ?
