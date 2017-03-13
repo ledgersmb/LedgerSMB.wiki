@@ -13,7 +13,7 @@ The intent is to have [full eProcurement](http://www.peppol.eu/peppol_elements/-
 ##Norway
 * [e-Invoices creditnote](https://vefa.difi.no/ehf/guide/invoice-and-creditnote/2.0/en/)  :  [Implementing invoice](https://vefa.difi.no/ehf/getting-started/implementing-invoice/)
 * [vefa-validator](https://github.com/difi/vefa-validator)
-* [Usage statistics](https://www.anskaffelser.no/digitalisering/statistikk/elma-antall-mottakere)  Jan 2017: 4,04 mill invoices
+* [Usage statistics](https://www.anskaffelser.no/digitalisering/statistikk/elma-antall-mottakere)  Jan 2017: 4,04 mill invoices and about 70 000 receivers. Aprox 1000 receivers are added each month. 
 
 validation portal
 test data sets
