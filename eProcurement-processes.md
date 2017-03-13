@@ -11,7 +11,7 @@ The intent is to have [full eProcurement](http://www.peppol.eu/peppol_elements/-
 * [e-Catalogues](http://www.peppol.eu/peppol_elements/ecatalogue)
 
 ##Subsets and customizations
-[https://en.wikipedia.org/wiki/Universal_Business_Language#Subsets_and_customizations_of_UBL](https://en.wikipedia.org/wiki/Universal_Business_Language#Subsets_and_customizations_of_UBL)
+[Universal_Business_Language#Subsets_and_customizations_of_UBL](https://en.wikipedia.org/wiki/Universal_Business_Language#Subsets_and_customizations_of_UBL)
 
 ###Norway
 * [e-Invoices creditnote](https://vefa.difi.no/ehf/guide/invoice-and-creditnote/2.0/en/)  :  [Implementing invoice](https://vefa.difi.no/ehf/getting-started/implementing-invoice/)
