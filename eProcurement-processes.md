@@ -25,18 +25,16 @@ test data sets
 (Ui, code integration, other aspects)
 
 ##Resources
-http://ubl.xml.org/   OASIS UBL (ISO/IEC 19845) International Standard.
-http://www.cenbii.eu/  CEN Workshop on Business Interoperability Interfaces for public procurement in Europe
-http://ublready.com/get-started-guide
-https://en.wikipedia.org/wiki/Schematron
+* http://ubl.xml.org/   OASIS UBL (ISO/IEC 19845) International Standard.
+* http://www.cenbii.eu/  CEN Workshop on Business Interoperability Interfaces for public procurement in Europe
+* http://ublready.com/get-started-guide   UBL Ready in 5 steps
+* https://en.wikipedia.org/wiki/Schematron
 
-UBL-based electronic orders in Odoo
-http://www.akretion.com/blog/akretion-adds-support-for-ubl-based-electronic-orders-in-odoo
-
-import of e-fff invoices in Odoo
-http://www.akretion.com/blog/akretion-adds-support-for-the-import-of-e-fff-invoices-in-odoo
-
-Kode: https://github.com/OCA/account-invoicing/pull/122
+* UBL-based electronic orders in Odoo  
+  http://www.akretion.com/blog/akretion-adds-support-for-ubl-based-electronic-orders-in-odoo
+* import of e-fff invoices in Odoo
+  http://www.akretion.com/blog/akretion-adds-support-for-the-import-of-e-fff-invoices-in-odoo
+* Kode: https://github.com/OCA/account-invoicing/pull/122
 
 
 Cross Industry Invoice (CII)  http://tfig.unece.org/contents/cross-industry-invoice-cii.htm
