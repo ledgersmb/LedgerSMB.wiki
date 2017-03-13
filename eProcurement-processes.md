@@ -29,12 +29,17 @@ http://ubl.xml.org/   OASIS UBL (ISO/IEC 19845) International Standard.
 http://www.cenbii.eu/  CEN Workshop on Business Interoperability Interfaces for public procurement in Europe
 https://en.wikipedia.org/wiki/Schematron
 
+Akretion adds support for UBL-based electronic orders in Odoo
+http://www.akretion.com/blog/akretion-adds-support-for-ubl-based-electronic-orders-in-odoo
+
 Akretion adds support for the import of e-fff invoices in Odoo
 http://www.akretion.com/blog/akretion-adds-support-for-the-import-of-e-fff-invoices-in-odoo
 
 Kode: https://github.com/OCA/account-invoicing/pull/122
 
+
 Cross Industry Invoice (CII)  http://tfig.unece.org/contents/cross-industry-invoice-cii.htm
+
 
 ## Kick off 
 Started as a question 12. mars 2017 on https://vector.im/develop/#/room/#ledgersmb:matrix.org (slightly edited).
