@@ -26,6 +26,8 @@ test data sets
 
 ##Resources
 http://ubl.xml.org/   OASIS UBL (ISO/IEC 19845) International Standard.
+http://www.cenbii.eu/  CEN Workshop on Business Interoperability Interfaces for public procurement in Europe
+
 
 ## Kick off 
 Started as a question 12. mars 2017 on https://vector.im/develop/#/room/#ledgersmb:matrix.org (slightly edited).
