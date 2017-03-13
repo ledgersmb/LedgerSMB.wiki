@@ -21,6 +21,9 @@ The intent is to have [full eProcurement](http://www.peppol.eu/peppol_elements/-
 validation portal
 test data sets
 
+##Resources
+http://ubl.xml.org/   OASIS UBL (ISO/IEC 19845) International Standard.
+
 ##How to fit it into the application in all its aspects.
 (Ui, code integration, other aspects)
 
