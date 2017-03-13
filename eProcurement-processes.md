@@ -31,7 +31,7 @@ https://en.wikipedia.org/wiki/Schematron
 
 Akretion adds support for the import of e-fff invoices in Odoo
 http://www.akretion.com/blog/akretion-adds-support-for-the-import-of-e-fff-invoices-in-odoo
-
+Kode: https://github.com/OCA/account-invoicing/pull/122
 
 ## Kick off 
 Started as a question 12. mars 2017 on https://vector.im/develop/#/room/#ledgersmb:matrix.org (slightly edited).
