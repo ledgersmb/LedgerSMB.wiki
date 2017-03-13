@@ -11,7 +11,7 @@ The intent is to have [full eProcurement](http://www.peppol.eu/peppol_elements/-
 * [e-Catalogues](http://www.peppol.eu/peppol_elements/ecatalogue)
 
 ##Norway
-* [e-Invoices creditnote](https://vefa.difi.no/ehf/guide/invoice-and-creditnote/2.0/en/)
+* [e-Invoices creditnote](https://vefa.difi.no/ehf/guide/invoice-and-creditnote/2.0/en/)    [Implementing invoice](https://vefa.difi.no/ehf/getting-started/implementing-invoice/)
 * [vefa-validator](https://github.com/difi/vefa-validator)
 
 validation portal
