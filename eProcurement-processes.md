@@ -18,6 +18,13 @@ The intent is to have [full eProcurement](http://www.peppol.eu/peppol_elements/-
 * [vefa-validator](https://github.com/difi/vefa-validator) : https://vefa.difi.no/validator/
 * [Usage statistics](https://www.anskaffelser.no/digitalisering/statistikk/elma-antall-mottakere)  Jan 2017: 4,04 mill invoices and about 70 000 receivers. Aprox 1000 receivers are added each month. 
 
+
+## "Approvals"
+UBL Ready is a not for profit initiative to promote UBL e-invoicing by ‘approved’ accounting software. "Achieving the  ‘UBL Ready’ label is free and as simple by filling out the application form."
+http://ublready.com/get-started-guide/
+
+UBL Ready have test data. 
+
 validation portal
 test data sets
 
