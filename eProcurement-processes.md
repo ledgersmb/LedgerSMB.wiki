@@ -18,6 +18,7 @@ CEN BII as a base for the EHF formats and the Universal Business Language (UBL) 
 * [e-Invoices creditnote](https://vefa.difi.no/ehf/guide/invoice-and-creditnote/2.0/en/)  :  [Implementing invoice](https://vefa.difi.no/ehf/getting-started/implementing-invoice/)
 * [vefa-validator](https://github.com/difi/vefa-validator) : https://vefa.difi.no/validator/
 * [Usage statistics](https://www.anskaffelser.no/digitalisering/statistikk/elma-antall-mottakere)  Jan 2017: 4,04 mill invoices and about 70 000 receivers. Aprox 1000 receivers are added each month. 
+* [EHF Invoice 2.0 Stylesheet](https://github.com/difi/vefa-ehf-stylesheet/tree/master/EHFInvoice/2.0) may be used to render invoices and creditnotes implementing EHF Invoice and Creditnote 2.0.x.
 
 ### Dutch 
 UBL-OHNL customization via Digipoort or the Simplerinvoicing customization via PEPPOL
@@ -36,6 +37,7 @@ Design a UBL XML Library: output/input from pipes and files
 Note: Akretion have implemented UBL in Odoo (Pyton). Url`s in [Resources](#Resources)
 
 ### How to handle country subsets and customizations?
+(Ui, code integration, other aspects)
 
 ## "Approvals"
 ![UBL Ready logo](http://ublready.com/wp-content/uploads/2017/03/ublready_shadow_316x99.jpg)
