@@ -24,7 +24,7 @@ test data sets
 ## How to fit it into the application in all its aspects.
 (Ui, code integration, other aspects)
 
-Note: Akretion have done this for Odoo. Url`s in [Resources](Resources)
+Note: Akretion have done this for Odoo. Url`s in [Resources](#Resources)
 
 
 ## Resources
