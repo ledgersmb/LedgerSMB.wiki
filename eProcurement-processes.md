@@ -14,10 +14,16 @@ The intent is to have [full eProcurement](http://www.peppol.eu/peppol_elements/-
 [Universal_Business_Language#Subsets_and_customizations_of_UBL](https://en.wikipedia.org/wiki/Universal_Business_Language#Subsets_and_customizations_of_UBL)
 
 ### Norway
+CEN BII as a base for the EHF formats and the Universal Business Language (UBL) as a foundation for the implemented syntax. 
 * [e-Invoices creditnote](https://vefa.difi.no/ehf/guide/invoice-and-creditnote/2.0/en/)  :  [Implementing invoice](https://vefa.difi.no/ehf/getting-started/implementing-invoice/)
 * [vefa-validator](https://github.com/difi/vefa-validator) : https://vefa.difi.no/validator/
 * [Usage statistics](https://www.anskaffelser.no/digitalisering/statistikk/elma-antall-mottakere)  Jan 2017: 4,04 mill invoices and about 70 000 receivers. Aprox 1000 receivers are added each month. 
 
+### Dutch 
+UBL-OHNL customization via Digipoort or the Simplerinvoicing customization via PEPPOL
+
+### Canada
+UBL 2.1 as Canadian national standard CAN/CSA-ISO/IEC 19845:16
 
 validation portal
 test data sets
