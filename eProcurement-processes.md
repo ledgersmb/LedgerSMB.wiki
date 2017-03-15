@@ -35,6 +35,8 @@ Design a UBL XML Library: output/input from pipes and files
 
 Note: Akretion have implemented UBL in Odoo (Pyton). Url`s in [Resources](#Resources)
 
+### How to handle country subsets and customizations?
+
 ## "Approvals"
 ![UBL Ready logo](http://ublready.com/wp-content/uploads/2017/03/ublready_shadow_316x99.jpg)
 
