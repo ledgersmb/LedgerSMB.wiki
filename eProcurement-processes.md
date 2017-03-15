@@ -26,6 +26,10 @@ UBL-OHNL customization via Digipoort or the Simplerinvoicing customization via P
 ### Canada
 UBL 2.1 as Canadian national standard CAN/CSA-ISO/IEC 19845:16
 
+### Australia
+* [Digital Business Council](http://digitalbusinesscouncil.com.au/)  "initial focus is on electronic invoicing"
+* http://ubl.xml.org/news/australia-choses-ubl-for-whole-of-economy-einvoicing
+
 validation portal
 test data sets
 
@@ -50,6 +54,7 @@ UBL Ready have test data.
 
 ## Resources
 * http://ubl.xml.org/   OASIS UBL (ISO/IEC 19845) International Standard.
+* [UBL spreadsheet ](https://docs.google.com/document/d/1RSvewwdS-lp4sl-gYHI5gjNxrgXXqCc5wuA6UI5hhWA/view) Version 2.0 - 2.2
 * http://www.cenbii.eu/  CEN Workshop on Business Interoperability Interfaces for public procurement in Europe
 * http://ublready.com/get-started-guide   UBL Ready in 5 steps
 * https://en.wikipedia.org/wiki/Schematron
