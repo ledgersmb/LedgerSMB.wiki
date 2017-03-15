@@ -10,6 +10,9 @@ The intent is to have [full eProcurement](http://www.peppol.eu/peppol_elements/-
 * [e-Orders](http://www.peppol.eu/peppol_elements/eordering)
 * [e-Catalogues](http://www.peppol.eu/peppol_elements/ecatalogue)
 
+Communicate with a "Digital Capability Publisher" and "Access-Point"
+
+
 ## Subsets and customizations
 [Universal_Business_Language#Subsets_and_customizations_of_UBL](https://en.wikipedia.org/wiki/Universal_Business_Language#Subsets_and_customizations_of_UBL)
 
