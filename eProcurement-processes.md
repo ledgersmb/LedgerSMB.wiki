@@ -10,10 +10,10 @@ The intent is to have [full eProcurement](http://www.peppol.eu/peppol_elements/-
 * [e-Orders](http://www.peppol.eu/peppol_elements/eordering)
 * [e-Catalogues](http://www.peppol.eu/peppol_elements/ecatalogue)
 
-##Subsets and customizations
+## Subsets and customizations
 [Universal_Business_Language#Subsets_and_customizations_of_UBL](https://en.wikipedia.org/wiki/Universal_Business_Language#Subsets_and_customizations_of_UBL)
 
-###Norway
+### Norway
 * [e-Invoices creditnote](https://vefa.difi.no/ehf/guide/invoice-and-creditnote/2.0/en/)  :  [Implementing invoice](https://vefa.difi.no/ehf/getting-started/implementing-invoice/)
 * [vefa-validator](https://github.com/difi/vefa-validator) : https://vefa.difi.no/validator/
 * [Usage statistics](https://www.anskaffelser.no/digitalisering/statistikk/elma-antall-mottakere)  Jan 2017: 4,04 mill invoices and about 70 000 receivers. Aprox 1000 receivers are added each month. 
@@ -21,10 +21,10 @@ The intent is to have [full eProcurement](http://www.peppol.eu/peppol_elements/-
 validation portal
 test data sets
 
-##How to fit it into the application in all its aspects.
+## How to fit it into the application in all its aspects.
 (Ui, code integration, other aspects)
 
-##Resources
+## Resources
 * http://ubl.xml.org/   OASIS UBL (ISO/IEC 19845) International Standard.
 * http://www.cenbii.eu/  CEN Workshop on Business Interoperability Interfaces for public procurement in Europe
 * http://ublready.com/get-started-guide   UBL Ready in 5 steps
