@@ -23,6 +23,8 @@ test data sets
 
 ## How to fit it into the application in all its aspects.
 (Ui, code integration, other aspects)
+Note: Akretion have done this for Odoo. Url`s in [Resources](Resources)
+
 
 ## Resources
 * http://ubl.xml.org/   OASIS UBL (ISO/IEC 19845) International Standard.
