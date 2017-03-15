@@ -23,6 +23,7 @@ test data sets
 
 ## How to fit it into the application in all its aspects.
 (Ui, code integration, other aspects)
+
 Note: Akretion have done this for Odoo. Url`s in [Resources](Resources)
 
 
@@ -31,6 +32,9 @@ Note: Akretion have done this for Odoo. Url`s in [Resources](Resources)
 * http://www.cenbii.eu/  CEN Workshop on Business Interoperability Interfaces for public procurement in Europe
 * http://ublready.com/get-started-guide   UBL Ready in 5 steps
 * https://en.wikipedia.org/wiki/Schematron
+
+* [Oxalis](https://github.com/difi/oxalis) - PEPPOL Access Point open source implementation 
+
 
 * UBL-based electronic orders in Odoo  
   http://www.akretion.com/blog/akretion-adds-support-for-ubl-based-electronic-orders-in-odoo
