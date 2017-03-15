@@ -19,12 +19,6 @@ The intent is to have [full eProcurement](http://www.peppol.eu/peppol_elements/-
 * [Usage statistics](https://www.anskaffelser.no/digitalisering/statistikk/elma-antall-mottakere)  Jan 2017: 4,04 mill invoices and about 70 000 receivers. Aprox 1000 receivers are added each month. 
 
 
-## "Approvals"
-UBL Ready is a not for profit initiative to promote UBL e-invoicing by ‘approved’ accounting software. "Achieving the  ‘UBL Ready’ label is free and as simple by filling out the application form."
-http://ublready.com/get-started-guide/
-
-UBL Ready have test data. 
-
 validation portal
 test data sets
 
@@ -34,6 +28,14 @@ test data sets
 Design a UBL XML Library: output/input from pipes and files
 
 Note: Akretion have implemented UBL in Odoo (Pyton). Url`s in [Resources](#Resources)
+
+## "Approvals"
+![UBL Ready logo](http://ublready.com/wp-content/uploads/2017/03/ublready_shadow_316x99.jpg)
+
+UBL Ready is a not for profit initiative to promote UBL e-invoicing by ‘approved’ accounting software. "Achieving the  ‘UBL Ready’ label is free and as simple by filling out the application form."  
+http://ublready.com/get-started-guide/
+
+UBL Ready have test data. 
 
 
 ## Resources
