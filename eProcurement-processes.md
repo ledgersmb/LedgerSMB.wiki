@@ -36,6 +36,7 @@ test data sets
   http://www.akretion.com/blog/akretion-adds-support-for-the-import-of-e-fff-invoices-in-odoo
 * Kode: https://github.com/OCA/account-invoicing/pull/122
 
+* Akretion code changes to Odoo :  https://youtu.be/bs8GPYlHa9Y?t=1091
 
 Cross Industry Invoice (CII)  http://tfig.unece.org/contents/cross-industry-invoice-cii.htm
 
