@@ -60,7 +60,7 @@ UBL Ready have test data.
 * Kode: https://github.com/OCA/account-invoicing/pull/122
 
 * Akretion code changes to Odoo :  https://youtu.be/bs8GPYlHa9Y?t=1091
-
+[http://tfig.unece.org/images/logo-unece.png](Unece logo)
 Cross Industry Invoice (CII)  http://tfig.unece.org/contents/cross-industry-invoice-cii.htm
 
 
