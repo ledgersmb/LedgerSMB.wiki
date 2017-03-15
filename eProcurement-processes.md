@@ -24,7 +24,9 @@ test data sets
 ## How to fit it into the application in all its aspects.
 (Ui, code integration, other aspects)
 
-Note: Akretion have done this for Odoo. Url`s in [Resources](#Resources)
+Design a UBL XML Library: output/input from pipes and files
+
+Note: Akretion have implemented UBL in Odoo (Pyton). Url`s in [Resources](#Resources)
 
 
 ## Resources
