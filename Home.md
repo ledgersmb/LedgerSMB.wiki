@@ -5,5 +5,5 @@ The wiki is a place for developers to store their in-progress documents for publ
 Currently, we have these topics of on-going discussion:
 
 * [Web API design and structure](API)
-* [Database mapped objects API](PGObject (database mapped) classes API)
+* [Database mapped objects API](PGObject-(database-mapped)-classes-API)
 * [eProcurement processes](eProcurement-processes)
