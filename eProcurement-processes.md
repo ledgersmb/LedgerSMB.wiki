@@ -43,6 +43,8 @@ Design a UBL XML Library: output/input from pipes and files
 
 Note: Akretion have implemented UBL in Odoo (Pyton). Url`s in [Resources](#Resources)
 
+Chris [implementation](https://github.com/ledgersmb/LedgerSMB/search?utf8=%E2%9C%93&q=iso20022) of [iso20022](https://en.wikipedia.org/wiki/ISO_20022) xml (bank statements) use XML::Simple, but the [cpan documentation](http://search.cpan.org/~grantm/XML-Simple-2.22/lib/XML/Simple.pm) states:  "You really don't want to use this module in new code. "  It is probably not a good idea to continue with XML::Simple. 
+
 ### How to handle country subsets and customizations?
 (Ui, code integration, other aspects)
 
