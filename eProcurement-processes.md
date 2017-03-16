@@ -42,7 +42,7 @@ test data sets
 Design a UBL XML Library: output/input from pipes and files
 
 Note: Akretion have implemented UBL in Odoo (Pyton). Url`s in [Resources](#Resources)
-## Selection of Libray
+### Selection of Libray
 Chris [implementation](https://github.com/ledgersmb/LedgerSMB/search?utf8=%E2%9C%93&q=iso20022) of [iso20022](https://en.wikipedia.org/wiki/ISO_20022) xml (bank statements) use XML::Simple, but the [cpan documentation](http://search.cpan.org/~grantm/XML-Simple-2.22/lib/XML/Simple.pm) states:  "You really don't want to use this module in new code. "  It is probably not a good idea to continue with XML::Simple. [ehuelsmann agree](https://riot.im/app/#/room/!qyoLumPqusaXqFJNyK:matrix.org/$1489658058536718LDiwk:matrix.org)
 
 ehuelsmann : My preference would be to use xml::libxml or xml::twig. We depend on both.
