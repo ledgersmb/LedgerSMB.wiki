@@ -2,7 +2,7 @@
 
 When working toward a non-patch release, it's practical to use an issue to track the progress of the release. Copying the following check list as an initial proposal helps structure the process. A good time to start with this check list is after branching the stable branch off of `master` as that marks the last phase of stabilization.
 
-```plain
+
 # Post-Beta
 
 * [ ] Create stabilization branch
@@ -41,6 +41,4 @@ When working toward a non-patch release, it's practical to use an issue to track
 * [ ] Update the screenshots
   * [ ] Sourceforge
   * [ ] ledgersmb.org
-```
-
 * [ ] Update new stable [repo](https://www.openhub.net/p/ledgersmb-stable/enlistments) and [badges](https://www.openhub.net/p/ledgersmb-stable/project_badges) url on OpenHUB
