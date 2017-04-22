@@ -24,9 +24,6 @@ These are the ones I think are of interest early on, though I haven't gone throu
     Plugin::EditFile looks dangerous; even the author warns for the security implications<br>
     I was thinking it's possibly a good replacement for our existing template editor
 
-This one may be a nice alternative for REST
-* [Dancer2::Plugin::WebService](https://metacpan.org/pod/Dancer2::Plugin::WebService) - Rapid creation of REST web services with sessions and persistent data
-
 * [Dancer2::Plugin::Locale::Meta](https://metacpan.org/pod/Dancer2::Plugin::Locale::Meta) - This plugin allow Dancer2 developers to use Locale::Meta package.
 * [Dancer2::Plugin::HTTP::Caching](https://metacpan.org/pod/Dancer2::Plugin::HTTP::Caching) - RFC 7234 compliant
 * [Dancer2::Plugin::BrowserDetect](https://metacpan.org/pod/Dancer2::Plugin::BrowserDetect) - Provides an easy to have info of the browser.
@@ -37,4 +34,9 @@ This one may be a nice alternative for REST
 
 * [Dancer2::Plugin::Deferred](https://metacpan.org/pod/Dancer2::Plugin::Deferred)
   This has been suggested as possibly a better option than ::Plugin::Flash
+
+This one may be a nice alternative for REST
+* [Dancer2::Plugin::WebService](https://metacpan.org/pod/Dancer2::Plugin::WebService) - Rapid creation of REST web services with sessions and persistent data
+
+
 <p>There are probably more, but that list stands out to me</p>
