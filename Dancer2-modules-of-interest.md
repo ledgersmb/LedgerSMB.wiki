@@ -11,9 +11,9 @@ These are the ones I think are of interest early on, though I haven't gone throu
     ::CSRF looks good
 * [Dancer2::Plugin::Flash](https://metacpan.org/pod/Dancer2::Plugin::Flash) - flash message for Dancer2</br>
     ::Flash retains a value until $request_no+1 and then cleans it up<br>
-    ::Flash I thought is likely good for popup messages (error messages) and possibly for popup "data entry"  forms
+    ::Flash I thought is likely good for popup messages (error messages) and possibly for popup "data entry"  forms<br>
     [Dancer2::Plugin::Deferred](https://metacpan.org/pod/Dancer2::Plugin::Deferred) has been suggested as possibly a better option than ::Flash
-* [Dancer2::Session::JSON](https://metacpan.org/pod/Dancer2::Session::JSON) - Dancer 2 session storage in files with JSON<
+* [Dancer2::Session::JSON](https://metacpan.org/pod/Dancer2::Session::JSON) - Dancer 2 session storage in files with JSON
 * [Dancer2::Plugin::Email](https://metacpan.org/pod/Dancer2::Plugin::Email) - Simple email sending for Dancer2 applications
 * [Dancer2::Session::PSGI](https://metacpan.org/pod/Dancer2::Session::PSGI) - Dancer2 session storage via Plack::Middleware::Session
 * [Dancer2::Session::Cookie](https://metacpan.org/pod/Dancer2::Session::Cookie) - Dancer 2 session storage in secure cookies
