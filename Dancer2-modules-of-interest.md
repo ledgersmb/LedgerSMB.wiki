@@ -1,5 +1,5 @@
 [This Search](https://metacpan.org/search?q=dancer2%3A%3A) returns a lot of modules.
-These are the ones I think we probably want early on, though I haven't gone through the entire list.
+These are the ones I think are of interest early on, though I haven't gone through the entire list.
 * [Dancer2::Plugin::Pg](https://metacpan.org/pod/Dancer2::Plugin::Pg) - PostgreSQL connection for Dancer2<br>
     Plugin::Pg concentrates around central auth (which we don't have); so, no go, I'm afraid
 * [Dancer2::Plugin::Res](https://metacpan.org/pod/Dancer2::Plugin::Res) - Dancer2 add-on for setting status/response.<br>
@@ -11,7 +11,8 @@ These are the ones I think we probably want early on, though I haven't gone thro
     ::CSRF looks good
 * [Dancer2::Plugin::Flash](https://metacpan.org/pod/Dancer2::Plugin::Flash) - flash message for Dancer2</br>
     ::Flash retains a value until $request_no+1 and then cleans it up<br>
-    ::Flash I thought is likely good for popup messages (error messages) and possibly for popup "data entry" forms
+    ::Flash I thought is likely good for popup messages (error messages) and possibly for popup "data entry"  forms
+    [Dancer2::Plugin::Deferred](https://metacpan.org/pod/Dancer2::Plugin::Deferred) has been suggested as possibly a better option than ::Flash
 * [Dancer2::Session::JSON](https://metacpan.org/pod/Dancer2::Session::JSON) - Dancer 2 session storage in files with JSON<
 * [Dancer2::Plugin::Email](https://metacpan.org/pod/Dancer2::Plugin::Email) - Simple email sending for Dancer2 applications
 * [Dancer2::Session::PSGI](https://metacpan.org/pod/Dancer2::Session::PSGI) - Dancer2 session storage via Plack::Middleware::Session
@@ -33,4 +34,7 @@ This one may be a nice alternative for REST
 * [Dancer2::Plugin::Syntax::GetPost](https://metacpan.org/pod/Dancer2::Plugin::Syntax::GetPost) - Syntactic sugar for GET+POST handlers
 * [Dancer2::Plugin::Auth::Extensible::Provider::DBIC](https://metacpan.org/pod/Dancer2::Plugin::Auth::Extensible::Provider::DBIC) - authenticate via the Dancer2::Plugin::DBIC plugin</li>
 * [DBICx::Sugar](https://metacpan.org/pod/DBICx::Sugar) - Just some syntax sugar for DBIx::Class
+
+* [Dancer2::Plugin::Deferred](https://metacpan.org/pod/Dancer2::Plugin::Deferred)
+  This has been suggested as possibly a better option than ::Plugin::Flash
 <p>There are probably more, but that list stands out to me</p>
