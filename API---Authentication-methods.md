@@ -39,3 +39,11 @@ The latter requirement stems from the requirement to support non-cookie-based si
 
 Ideally, the design would allow circumventing the problems listed above.
 
+## Proposed solution cookie-session based auth (no Basic AUTH)
+
+The API can provide an entrypoint `/api/<company-name>/session/` which the session-based software can issue a `POST` request to in order to log in at the specified company. The response will be a redirect to a session object for the specified user/company combination in case the provided password has been accepted. The response will include a session-state cookie. The cookie will be encrypted session state using [Session::Storage::Secure](https://metacpan.org/pod/Session::Storage::Secure). The encrypted session state includes the (encrypted) username and (encrypted) password.
+
+Upon logout, the client can issue a `DELETE` request to delete the session resource from the server. The response from the server issues a cookie clean-up action (valid-until date/time before the current date/time).
+
+This scheme prevents the problems with the Basic AUTH popup, because the server isn't forced to issue `404` responses in order to make the client authenticate.
+
