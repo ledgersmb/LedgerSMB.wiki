@@ -41,7 +41,7 @@ Note that data validations only serve the purpose that the user can squash the d
 
 ### Technical design
 
-<TODO>
+TODO
 
 ## Data migrations
 
@@ -50,9 +50,9 @@ Note that data validations only serve the purpose that the user can squash the d
 ### Requirements
 
 
-<TODO>
+TODO
 
 ### Technical design
 
 
-<TODO>
+TODO
