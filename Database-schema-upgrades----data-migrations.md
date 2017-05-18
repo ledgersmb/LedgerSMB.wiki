@@ -18,7 +18,7 @@ The grouped changes are atomically considered applied or failed. (With the notab
 
 Once a change-file has been applied, its MD5-hash is calculated and the successful application is registered in the schema. Upon further iterations of applying change files, the MD5s are being compared against those of the eligible changes. When an MD5 matches, the change file is not applied under the assumption that it has already been applied.
 
-Under this scheme, it's of vital importance that the change files *do not* get edited once they have been published in a release.
+Under this scheme, it's of vital importance that the change files *do not* get edited once they have been published (in any way that a production database may be affected. This includes on any non-released branch such as 1.5 or master).
 
 ## Data validations
 
