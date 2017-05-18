@@ -39,6 +39,10 @@ Note that data validations only serve the purpose that the user can squash the d
 * Feedback and resolution mechanisms __must__ not assume a web application context (schema upgrades may be triggered from command line applications)
 * Data validations are to be executed *only* when the related change will be executed
 
+To explain the last point:
+1. To execute all data validations for changes ever applied, the upgrade process execution time would be ever-increasing
+2. Data validations for changes having been long applied may depend on schema elements which themselves changed in follow-up changes (or even -likely- in the change itself), making repeated execution impossible
+
 ### Technical design
 
 TODO
