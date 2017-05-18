@@ -36,7 +36,7 @@ Note that data validations only serve the purpose that the user can squash the d
   * Allow insertion of additional data (in case of failing `REFERENCES` foreign keys where enough data is available to retroactively fit the data)
 * Multiple alternatives may be offered to the user
 * Sufficient information is included for the user to be able to understand what information is being presented, including drop-downs-with-descriptions for foreign keys on `id` values -- sufficient means that a web-app should be able to generate a comprehensible grid from the data
-* Feedback and resolution mechanisms may not assume a web application context (schema upgrades may be triggered from command line applications)
+* Feedback and resolution mechanisms __must__ not assume a web application context (schema upgrades may be triggered from command line applications)
 * Data validations are to be executed *only* when the related change will be executed
 
 ### Technical design
