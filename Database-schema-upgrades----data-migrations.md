@@ -56,7 +56,7 @@ The solution consists of several components:
 2. The schema changes themselves
 3. The schema change data-pre-validations
 4. The schema data-pre-validation failed data handler
-5. The UI handler
+5. The UI handler (renderer)
 
 The first two (change application driver and schema changes) are existing components. The first will need to be adapted to accommodate the requirements; the second will need to be enhanced with data-pre-validations, where applicable.
 
@@ -91,7 +91,7 @@ on_failure {
    $renderer->key(['col1', 'col2']);  # composed key
    $renderer->columns(['col1', 'col2', ...]); # headings, types, etc.
    $renderer->editable('col2', type => 'dropdown', values => \@data_map);
-   $renderer->rows_deleteable(1);
+   $renderer->rows_deletable(1);
    $renderer->rows_insertable(0);
 
    $renderer->results_table(2, []);
@@ -125,6 +125,23 @@ The failure handler is responsible for indicating to the renderer which rows sho
 
 Once the failure handler finishes to indicate what input is requested from the user, it indicates so by calling 'get_response', which returns a response object *or* `undef` in case a response is not available at this point and will be available later (e.g. in later web-requests). An action the renderer has taken when returning undef could be to send a response page to the web client. After submission by that client, the process could start, this time *with* a provided response. On this second time around, the renderer would not actually send the response page to the client, but instead return a `$response` instance in response to the `get_response` call.
 
+#### The UI handler (renderer) API
+
+The main purpose of the renderer API is to separate concerns between the failure handler which indicates which feedback is to be collected from the user and what information should be available to the user in order to collect that feedback (column names, types, content editability, etc) from the actual presentation of the data on the screen.
+
+There are three types of presentations envisioned at this time:
+
+* The web UI which most users will want to use
+* An (as of yet non-existing) terminal (curses) client
+* A command-line application with no actual UI -- which has the expected answers readily available from configuration
+
+The renderer has the following API methods:
+
+* get_response()  
+  Marks the end of the rendering preparation phase; hands over control to the renderer to ask the user for feedback
+* results_table(N, \@rows, \%columns, rows_deletable => 1, rows_insertable => 1, key => ['col1','col2',...])  
+  Provides the renderer with the results of the validation to be presented as "Table number N"  
+  Note: For the `rows_insertable` option to work, all required columns in the table being mapped to must be shown in the rendered table so the user is able to provide these required inputs 
 
 
 ## Data migrations
