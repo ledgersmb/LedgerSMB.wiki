@@ -69,6 +69,61 @@ Data-pre-validations will be specified in files named like the schema change its
 * `sql/changes/1.5/parts_fkeys.sql.1.pl`; and
 * `sql/changes/1.5/parts_fkeys.sql.2.pl`
 
+Each of these files contains commands for a small DSL:
+
+```perl
+
+summary "The validation of ...";
+description qq|
+   Part of the validations which ...
+   and which ...
+|;
+
+validation_query qq|
+   SELECT ... 
+|;
+
+on_failure {
+   my ($dbh, $renderer, $failed_rows) = @_;
+
+   my @data_map = $dbh->do(qq|SELECT something, something FROM somewhere|);
+   $renderer->results_table(1, $failed_rows);
+   $renderer->key(['col1', 'col2']);  # composed key
+   $renderer->columns(['col1', 'col2', ...]); # headings, types, etc.
+   $renderer->editable('col2', type => 'dropdown', values => \@data_map);
+   $renderer->rows_deleteable(1);
+   $renderer->rows_insertable(0);
+
+   $renderer->results_table(2, []);
+   $renderer->columns(...);
+   $renderer->rows_insertable(1);
+
+   my $response = $renderer->get_response;
+
+   # early exit if we're waiting for a user response
+   # this may be used to defer responding like in a request/reponse
+   # cycle in the web browser
+   return undef unless defined $response;
+
+   for my $row (@{$response->table_rows(2)}) {
+      $dbh->do(qq|INSERT INTO here (col1, col2) VALUES (?, ?)|, {}, @$row);
+   }
+
+   for my $update (@{$response->table_rows(1)}) {
+      $dbh->do(qq|UPDATE ...|, {}, @$update);
+   }
+
+   return 1;
+};
+```
+
+#### Failed data-pre-validation handler
+
+The data-pre-validation failure handler is specified as part of the data-pre-validation specification, as indicated above. The failure handler is a closure (function) of three parameters: a database handle connected to the company database being validated, a renderer object responsible for communicating with the user and a reference to an array containing the failing rows.
+
+The failure handler is responsible for indicating to the renderer which rows should be rendered (and how), if rows are deletable and/or whether rows are insertable. Or if additional tables should be rendered in order to insert data into different tables (e.g. to fix referential integrity by inserting the 'referred to' items).
+
+Once the failure handler finishes to indicate what input is requested from the user, it indicates so by calling 'get_response', which returns a response object *or* `undef` in case a response is not available at this point and will be available later (e.g. in later web-requests). An action the renderer has taken when returning undef could be to send a response page to the web client. After submission by that client, the process could start, this time *with* a provided response. On this second time around, the renderer would not actually send the response page to the client, but instead return a `$response` instance in response to the `get_response` call.
 
 
 
