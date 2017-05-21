@@ -34,9 +34,13 @@ Note that data validations only serve the purpose that the user can squash the d
   * Provide replacement data (in case of e.g. duplicates detected)
   * Allow deletion of data (in case of e.g. `NULL` or zero values in amounts)
   * Allow insertion of additional data (in case of failing `REFERENCES` foreign keys where enough data is available to retroactively fit the data)
+  * Allow insertion of additional data in a specific table (regardless of the data being verified/updated)
 * Multiple alternatives may be offered to the user
 * Sufficient information is included for the user to be able to understand what information is being presented, including drop-downs-with-descriptions for foreign keys on `id` values -- sufficient means that a web-app should be able to generate a comprehensible grid from the data
 * Feedback and resolution mechanisms __must__ not assume a web application context (schema upgrades may be triggered from command line applications)
+* Data validations can stop the application process in order to ask the user for feedback asynchronously
+* Data validations can be provided with "all the answers" in advance
+* The change application process can be repeated / restarted after the user completes the asynchronous feedback process
 * Data validations are to be executed *only* when the related change will be executed
 
 To explain the last point:
