@@ -29,6 +29,7 @@ Note that data validations only serve the purpose that the user can squash the d
 ### Requirements
 
 * Data validations should be changeable after release: user feedback may require additional checks and balances to be implemented
+* Multiple data validations may be associated with a single schema change
 * Schema changes must be absolutely frozen after their initial release
 * Possible resolution actions are
   * Provide replacement data (in case of e.g. duplicates detected)
@@ -49,7 +50,27 @@ To explain the last point:
 
 ### Technical design
 
-TODO
+The solution consists of several components:
+
+1. The change application driver
+2. The schema changes themselves
+3. The schema change data-pre-validations
+4. The schema data-pre-validation failed data handler
+5. The UI handler
+
+The first two (change application driver and schema changes) are existing components. The first will need to be adapted to accommodate the requirements; the second will need to be enhanced with data-pre-validations, where applicable.
+
+The other components are new and need their full design specified below.
+
+#### Specifying data-pre-validations
+
+Data-pre-validations will be specified in files named like the schema change itself, with the additional extension `.pre.<number>.pl`; e.g. with a change named `sql/changes/1.5/parts_fkeys.sql` the two associated data pre validations will be:
+
+* `sql/changes/1.5/parts_fkeys.sql.1.pl`; and
+* `sql/changes/1.5/parts_fkeys.sql.2.pl`
+
+
+
 
 ## Data migrations
 
