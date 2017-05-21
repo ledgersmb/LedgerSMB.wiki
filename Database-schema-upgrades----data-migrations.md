@@ -137,11 +137,15 @@ There are three types of presentations envisioned at this time:
 
 The renderer has the following API methods:
 
-* get_response()  
+* `get_response()`  
   Marks the end of the rendering preparation phase; hands over control to the renderer to ask the user for feedback
-* results_table(N, \@rows, \%columns, rows_deletable => 1, rows_insertable => 1, key => ['col1','col2',...])  
+* `results_table(N, \@rows, \%columns, rows_deletable => 1, rows_insertable => 1, key => ['col1','col2',...])`  
   Provides the renderer with the results of the validation to be presented as "Table number N"  
   Note: For the `rows_insertable` option to work, all required columns in the table being mapped to must be shown in the rendered table so the user is able to provide these required inputs 
+
+The `$response` instance returned by `get_response()` has the following methods:
+
+* ``
 
 
 ## Data migrations
