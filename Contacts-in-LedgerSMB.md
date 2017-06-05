@@ -140,7 +140,7 @@ The behaviour of each filter field is as follows:
 * Misleading:
     * Search behaviour very different to other fields
     * Use of default English configuration is no good for other locales
-* But what is altenative? `ILIKE '%$SEARCH_TERM%'`? But performance?
+* But what is alternative? `ILIKE '%$SEARCH_TERM%'`? But performance?
 * If we use Full Text Search and cater for a variety of languages,
   should we use 'simple' configuration instead of default English
   language configuration?
@@ -210,7 +210,7 @@ The behaviour of each filter field is as follows:
     * Contacts with no entity_credit_account are considered valid for all dates
     * Contact can still be active even if it's credit accounts aren't
     * Employee also has startdate but isn't considered
-* Better name: "Acount active during - period starting"
+* Better name: "Account active during - period starting"
 
 ### Active To
 * Filters on:
@@ -220,9 +220,13 @@ The behaviour of each filter field is as follows:
     * Contacts with no entity_credit_account are considered valid for all dates
     * Contact can still be active even if it's credit accounts aren't
     * Employee also has enddate but isn't considered
-* Better name: "Acount active during - period ending"
+* Better name: "Account active during - period ending"
 
 # Future
 I wonder if the concept of a Contact's 'Entity Class' being user-selected from a range of options is wrong and misleading? Wouldn't it be better if this was dynamic according to its various properties and attributes?
 
 For example... If an Contact has a user account, it is a 'User'. If it has a vendor credit account, it is a 'Vendor'. If it has an employee record, it is an 'Employee'. It can be all or none of these things at once, so manual selection of just one of the options at any time is wrong.
+
+# Data Duplication
+* Date of birth is duplicated between person.birthdate and entity_employee.dob - it should only be recorded in the person, being a property of the person rather than the employee.
+* Name is duplicated between entity.name and company.legal_name / person.[first_name|middle_name|last_name].
