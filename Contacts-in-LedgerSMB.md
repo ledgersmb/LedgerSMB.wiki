@@ -1,7 +1,7 @@
 # Contacts Overview
-In lsmb, a "Contact" is either a person or a company.
+In lsmb, a "Contact" is either a person, a company or a robot.
 
-The person or company has a uniquely corresponding entity, where it is
+The person, company or robot has a uniquely corresponding entity, where it is
 assigned an entity_class such as Vendor, Customer, Employee, Robot. This
 class is a marker only. It has no bearing on what the Contact is able
 to do, so, for example, a Contact marked as "Employee" can also act as a
@@ -21,7 +21,8 @@ The entity may be further extended such that it becomes:
     provision for multiple employments, such as when an employee leaves
     and is later re-employed by the company.
 
-The entity may have multiple entity_credit_accounts associated. These
+The entity may have multiple entity_credit_accounts associated, which can
+be classed as either "Vendor or "Customer". These
 do affect what a Contact is able to do. For example, to act as a vendor
 who we purchase from, the Contact must have an entity_credit_account of
 class "Vendor". For us to be able to raise a sales invoice to the Contact,
@@ -42,9 +43,9 @@ entity_credit_accounts.
 An outline of the related database tables is as follows:
 
 ```
- person \
-        |--entity
-company /   |
+ person ┐
+  robot ┤--entity
+company ┘   |
             |--users
             |--entity_employee
             |--entity_other_name
@@ -57,6 +58,7 @@ company /   |
                  |--eca_note
                  |--person (via primary_contact)
 ```
+
 # Contact Search
 The lsmb UI provides a Contact Search screen. Each filled-in field tightens
 the filter criteria. Clicking 'Search' without filling any fields in returns
@@ -81,6 +83,7 @@ The behaviour of each filter field is as follows:
     * company.legal_name
     * person.[first_name|last_name|middle_name]
     * entity_other_name.other_name
+    * robot.[first_name|last_name|middle_name]
 * Filter should be case and accent insensitive
 * Filter should match on start of words (`~* '\m$SEARCH_TERM'`)
 * Current behaviour is broken:
