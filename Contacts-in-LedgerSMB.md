@@ -110,7 +110,7 @@ The behaviour of each filter field is as follows:
     * eca_to_contact.contact WHERE contact_class_id IN(email classes)
 * Filter should be case insensitive
 * Filter should match any part of e-mail (`ILIKE '%$SEARCH_TERM%'`)
-* Currently present in UI but not implemented
+* Currently present in UI but not implemented (issue #2821)
 
 ### Phone
 * Filter should test against:
@@ -118,7 +118,7 @@ The behaviour of each filter field is as follows:
     * eca_to_contact.contact WHERE contact_class_id IN(phone classes)
 * Filter should ignore spaces
 * Filter should match any part of phone numbers (`ILIKE '%$SEARCH_TERM%'`)
-* Currently present in UI but not implemented
+* Currently present in UI but not implemented (issue #2821)
 
 ### Contact
 * Filter should test against:
