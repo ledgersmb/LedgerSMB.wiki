@@ -21,7 +21,7 @@ The entity may be further extended such that it becomes:
     provision for multiple employments, such as when an employee leaves
     and is later re-employed by the company.
 
-The entity may have multiple entity_credit_accounts associated, which can
+The Contact entity may have multiple entity_credit_accounts associated, which can
 be classed as either "Vendor or "Customer". These
 do affect what a Contact is able to do. For example, to act as a vendor
 who we purchase from, the Contact must have an entity_credit_account of
@@ -31,6 +31,8 @@ it must have an entity_credit_account of class "Customer".
 A Contact may have multiple entity_credit_accounts of each class, for
 example it may have multiple "Customer" accounts corresponding with
 different divisions of a single company to be invoiced separately.
+
+The entity_credit_account may optionally be assigned a business type.
 
 A Contact may be known by multiple names through the entity_other_name
 table, though this is not yet supported in the UI.
@@ -57,6 +59,7 @@ company ┘   |
                  |--eca_to_contact
                  |--eca_note
                  |--person (via primary_contact)
+                 |--business
 ```
 
 # Contact Search
