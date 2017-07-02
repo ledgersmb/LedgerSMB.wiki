@@ -2,7 +2,7 @@
 
 If you are looking for implementation see:
 
- * [DB Design](coa-db)
+ * [DB Design](Chart-of-Accounts-Framework-Database-Design)
  * [Web Service Design](coa-ws)
  * [Front End design](coa-fe)
 
