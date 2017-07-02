@@ -3,7 +3,7 @@
 If you are looking for implementation see:
 
  * [DB Design](Chart-of-Accounts-Framework-Database-Design)
- * [Web Service Design](Chart-of-Accounts--Web Services)
+ * [Web Service Design](Chart-of-Accounts--Web-Services)
  * [Front End design](Chart-of-Accounts--Front-End)
 
 # Strategic Requirements
