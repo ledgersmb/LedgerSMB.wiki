@@ -69,27 +69,27 @@ PUT BASE_URL/account/:version/new
 
 Creates a new account and redirects to it.
 
-GET BASE_URL/account/:version/:id
+GET BASE_URL/account/:version/:number
 
 retrieves the current COA, without balance.
 
-POST BASE_URL/account/:version/:id
+POST BASE_URL/account/:version/:number
 
 saves the COA with the specified ID.
 
-GET BASE_URL/account/:version/:id/translation
+GET BASE_URL/account/:version/:number/translation
 
 Gets the manual translations of the account in all languages.
 
-GET BASE_URL/account/:version/:id/translation/:language
+GET BASE_URL/account/:version/:number/translation/:language
 
 Gets the manual translation for a single language
 
-POST BASE_URL/account/:version/:id/translation/:language
+POST BASE_URL/account/:version/:number/translation/:language
 
 Sets a manual translation for a single language
 
-PATCH BASE_URL/account/:version/:id/translation/
+PATCH BASE_URL/account/:version/:number/translation/
 
 Updates supplied languages.
 
@@ -104,12 +104,14 @@ Returns a list of account trunk nodes, sorted topologically.
     * Leaf nodes map to accounts themselves
  * Trunk fields:
     * Required fields
+        * id: Int (or null if new trunk node)
         * number: alpha
         * description: alpha
     * Optional fields
         * parent: Int (set if not a top-level node)
  * Leaf fields:
     * Required fields
+        * id: Int (or null if new account)
         * parent: Int (id of header)
         * number: alpha
         * description: alpha
