@@ -1,0 +1,130 @@
+# Strategic Requirements
+
+The basic Chart of Accounts structure must be free-standing.  It must not depend on other functionality of the database because it is a bootstrapped piece of functionality.  Ideally we should have an interface which is such that the COA could be split off to a PostgreSQL extension, Perl modules, and a web front-end, perhaps with the basic journal and ledger support to be done later.
+
+The Chart of Accounts structure must support hierarchical representation of the accounts themselves in a single hierarchy and must support manual translation.
+
+Accounts may be deleted only when never used, but may be set inactive if and only if they have a current balance of 0.
+
+## Account Categorisation
+
+Accounts may be categorised into any of 7 classifications with a number of important options:
+
+ * Asset
+ * Liability
+ * Equity (Permanent)
+ * Equity (Temporary)
+ * Income
+ * Expense
+ * Suspense
+
+Permanent equity accounts usually represent investment and de-investment (buying in and buying out) as well as retained earnings. Temporary equity accounts represent drawing accounts, dividends, and the like.  Suspense accounts represent temporarily uncategorised amounts, and we should expect that during closing transactions we can enforce a 0 balance on closing dates.
+
+Asset, temporary equity, and expense accounts have a normal balance of debit.
+Liability, permament equity, income, and suspense accounts have a normal balance of credit.
+
+## Other Attributes
+
+Accounts may be "contra" accounts and have a normal balance will be opposite what it would normally be.
+
+### Compatibility
+
+For compatibility purposes, it may be necessary to disable removing this attribute once set for now.
+
+## Mapping to Application Contexts
+
+Accounts may be mapped to application contexts.  This is purely forward looking.  Specific lines in a transaction MAY map to an application context.
+
+  * Application contexts are not defined here.
+  * Changing an application context MUST NOT change the reporting of that line in the future
+  * Application components MAY set application contexts on line items of transactions
+  * Summary, tax, and recon classifications will be moved to contexts.
+
+### Compatibility
+
+The above rules regarding application context handling may not be enforced until the rewrite of appropriate contexts however.
+
+# Operational Requirements
+
+    when I create an account object
+    and I save it
+    the web service returns it to me
+
+    Given an account object with no transactions
+    and I delete it
+    and I try to retrieve it again
+    the web server returns a 404 error
+    
+# URL layout
+
+Here BASE_URL will be set by other aspects.  We set our API component url based on the ledgersmb web service model.
+
+Version 1.0 and higher:
+
+GET BASE_URL/account/:version/
+
+Retrieves the COA list with balances (compatible with current behavior)
+
+PUT BASE_URL/account/:version/new
+
+Creates a new account and redirects to it.
+
+GET BASE_URL/account/:version/:id
+
+retrieves the current COA, without balance.
+
+POST BASE_URL/account/:version/:id
+
+saves the COA with the specified ID.
+
+GET BASE_URL/account/:version/:id/translation
+
+Gets the manual translations of the account in all languages.
+
+GET BASE_URL/account/:version/:id/translation/:language
+
+Gets the manual translation for a single language
+
+POST BASE_URL/account/:version/:id/translation/:language
+
+Sets a manual translation for a single language
+
+PATCH BASE_URL/account/:version/:id/translation/
+
+Updates supplied languages.
+
+GET BASE_URL/account/:version/trunk
+
+Returns a list of account trunk nodes, sorted topologically.
+
+# WS API specifications, version 1.0
+
+ * Every account entry submitted MUST have a hierarchy attribute set.  This MUST be either 'trunk' OR 'leaf'
+    * Trunk nodes map to account headers
+    * Leaf nodes map to accounts themselves
+ * Trunk fields:
+    * Required fields
+        * number: alpha
+        * description: alpha
+    * Optional fields
+        * parent: Int (set if not a top-level node)
+ * Leaf fields:
+    * Required fields
+        * parent: Int (id of header)
+        * number: alpha
+        * description: alpha
+        * type: char, one of
+             * A = Asset
+             * L = Liability
+             * D = Temporary Equity (Dividend/Drawing)
+             * Q = Permanent Equity (Capitalization/Retained Earnings)
+             * I = Income
+             * E = Expense
+             * S = Suspense 
+    * Optional fields
+       * contra: bool
+       * contexts: Object { key: bool }
+  * Translation object structure
+    * key/value, key is language code, value is translation string
+    * null means delete the language code
+    * No facilities for replacing all language translations without querying first.
