@@ -1,3 +1,11 @@
+# Requirements
+
+If you are looking for implementation see:
+
+ * [DB Design](coa-db)
+ * [Web Service Design](coa-ws)
+ * [Front End design](coa-fe)
+
 # Strategic Requirements
 
 The basic Chart of Accounts structure must be free-standing.  It must not depend on other functionality of the database because it is a bootstrapped piece of functionality.  Ideally we should have an interface which is such that the COA could be split off to a PostgreSQL extension, Perl modules, and a web front-end, perhaps with the basic journal and ledger support to be done later.
