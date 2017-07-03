@@ -8,3 +8,5 @@ The Tax calculation module MUST accept a hashref in the constructor with the sta
 The factory is the only class which has database access.  The calculation classes do not access the tax subsystem in the database.
 
 The provided tax modules support compound taxes (where previous tax runs are taxable).
+
+Manual/external tax calculation is beyond the scope of this module.
