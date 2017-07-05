@@ -43,10 +43,54 @@ For compatibility purposes, it may be necessary to disable removing this attribu
 
 Accounts may be mapped to application contexts.  This is purely forward looking.  Specific lines in a transaction MAY map to an application context.
 
-  * Application contexts are not defined here.
+  * Application contexts (outside of the COA module) are not defined here.
   * Changing an application context MUST NOT change the reporting of that line in the future
   * Application components MAY set application contexts on line items of transactions
   * Summary, tax, and recon classifications will be moved to contexts.
+
+Application contexts take on the role previously used by the account_link as well as a few other cases.  In other words they are a superset, functionality-wise, of the old account_link functionality.  There are, however, several major differences.
+
+  * Responsibility:
+        * All account_link entries are the responsibility and property of the accounts themselves.  
+        * Application contexts are the responsibility of the functional modules (AR, AP, Inventory, Assets, etc).
+  * Applicability:
+        * The account_link system annotates accounts.
+        * Application contexts annotate mappings anywhere in the system.
+        * Possible that other main contexts (entity class for example) could be moved to this.
+
+A few possible case studies show the direction we can go here.
+
+  1.  Changing default account mapping structure for ECA's
+     * Currently these are hardwired into the ECA table
+     * We could map an ECA context (entity_class today) to an account context module ('customer' -> 'ar')
+     * It would then be easy to query applicable accounts and allow these to be set by a more dynamic front-end.
+  2.  Cash Flow Statement
+     * Cash flow report lines are determined by the functional role of the journal line aggregated.
+         * Account is not really the right abstraction
+         * Neither is the transaction type itself (since transactions can cross applicable types particularly with adjustments).
+         * Only the functional role that the journal line had in the transaction can safely be used to determine this.
+     * Currently any cash flow statement we could possibly generate would follow accounts rather than line items
+         * Account links are not safe to use here
+         * They are properties of an account rather than an account mapping
+     * A future cash flow statement could use application contexts for line items
+         * Receipts determined by journal line context
+                * In this case the journal line context tells us the role of the line item, not the transaction
+                * Therefore we could enable adjustments to take context into account
+  3.  Extensions
+     * Currently we rely on a custom flag on account_link to show which ones are not managed by us
+     * However in this case, automatic hierarchy becomes easier, and the client can decide what contexts to manage.
+     * Result is looser coupling than we have with account_link
+
+
+
+### COA contexts
+
+The following contexts are assigned to the COA module.
+
+ * Tax -- accounts with this context may be used for additional taxes
+ * Recon -- accounts with this context may be set up for reconciliation workflows
+
+Removing a context from an account MAY prevent further entries made on that context but MUST NOT have any backwards-facing implications on reporting for any rewritten portions of the application. In other words, removing an account's AR Payment context MUST NOT prevent existing payments from displaying properly.
 
 ### Compatibility
 
