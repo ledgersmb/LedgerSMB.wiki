@@ -8,3 +8,4 @@ Currently, we have these topics of on-going discussion:
 * [Database mapped objects API](PGObject-(database-mapped)-classes-API)
 * [eProcurement processes](eProcurement-processes)
 * [Dancer2 modules of interest](Dancer2-modules-of-interest)
+* [Proposed Admin DB](Proposed-Admin-DB)
