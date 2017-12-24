@@ -120,6 +120,8 @@ docker exec -ti lsmb-master-devel prove \
 
 All being well, after running the tests you should see a message `All tests successful.` and `Result: PASS`. If not, examine the test output to see what went wrong. Adding a `-v` option to the `prove` command will display each step within each test.
 
+The tests exercise various failure conditions to ensure they are handled correctly (for example missing directories and faulty sql modules) so it is normal to see some error messages displayed on the console.
+
 ## Transient Errors
 
 Occasionally the BDD tests in `xt/66-cucumber` produce spurious errors. This is understood to be caused by the underlying DOM within the test browser being altered once the test is running. This is a timing issue and as such is difficult to replicate. If you encounter this issue, running the tests again will usually be successful. A typical error message is:
