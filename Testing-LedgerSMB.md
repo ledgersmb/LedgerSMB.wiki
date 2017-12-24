@@ -45,7 +45,7 @@ add-apt-repository \
 apt update
 apt install docker-ce
 
-# Add a user `lsmb-devb` for development
+# Add a user `lsmb-dev` for development
 adduser lsmb-dev # answer prompts
 adduser lsmb-dev docker
 
