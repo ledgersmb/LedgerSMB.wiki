@@ -4,6 +4,10 @@ LedgerSMB includes tests which allow confirmation of a successful installation a
 
 During development - of code, or new tests - it can be useful to run the test suite locally. LedgerSMB provides a [Docker Compose](https://docs.docker.com/compose/) based test and development infrastructure to get up-and-running quickly.
 
+# Memory Requirements
+
+A minimum 4GB RAM is required to run tests using the Docker Compose containers (based on empirical testing). Insufficient memory will cause the tests to fail in non-obvious and inconsistent ways, for example the `prove` command may stop without completing all tests, yet display no error or status message.
+
 # Installation on Debian 9
 
 The following steps will install LedgerSMB test infrastructure on a fresh Debian 9 (Stretch) system.
@@ -73,7 +77,6 @@ chmod ugo+rwx ~/ledgersmb/screens  # so we can write screenshots
 # Start Ledgersmb containers
 cd ~/ledgersmb
 export LSMB_DEV_VERSION=master
-docker-compose -f ~/ledgersmb-dev-docker/docker-compose.yml down  # stop if already running
 docker-compose -f ~/ledgersmb-dev-docker/docker-compose.yml up -d # start
 ```
 
@@ -82,18 +85,9 @@ docker-compose -f ~/ledgersmb-dev-docker/docker-compose.yml up -d # start
 The following steps will run the full test suite, skipping those tests tagged with `@wip` which are still being developed and expected to fail. It's useful to script these steps so they run consistently on each test run.
 
 ```
-# Start clean Docker containers
-# Ensures and code changes are picked up and provides a
-# consistent starting point for tests
-docker-compose -f ~/ledgersmb-dev-docker/docker-compose.yml down  # stop if already running
-docker-compose -f ~/ledgersmb-dev-docker/docker-compose.yml up -d # start
-
-# Clean database before running development tests.
-# If previous test run failed and final tests
-# were skipped, the test database gets left behind, which
-# would cause test failures and errors to be reported.
-docker exec -ti postgres-lsmb-master-devel psql -U postgres -c \
-  'DROP DATABASE IF EXISTS "lsmbtestdb"'
+# Restart the lsmb container to ensure Starman picks up
+# any code changes.
+docker restart lsmb-master-devel
 
 # Ensure necessary perl modules are installed
 # In case recent commits have introduced new dependencies
@@ -110,7 +104,8 @@ docker exec -ti --user=root lsmb-master-devel \
 
 # Run standard and development tests
 # Skip tests tagged with @wip which are unfinished and would fail
-docker exec -ti lsmb-master-devel prove \
+docker exec -ti lsmb-master-devel \
+  prove \
   --pgtap-option dbname=lsmbtestdb \
   --feature-option tags=~@wip \
   -r t/ xt/
@@ -120,7 +115,9 @@ docker exec -ti lsmb-master-devel prove \
 
 All being well, after running the tests you should see a message `All tests successful.` and `Result: PASS`. If not, examine the test output to see what went wrong. Adding a `-v` option to the `prove` command will display each step within each test.
 
-The tests exercise various failure conditions to ensure they are handled correctly (for example missing directories and faulty sql modules) so it is normal to see some error messages displayed on the console.
+The tests deliberately exercise various failure conditions to ensure they are handled correctly (for example missing directories and faulty sql modules) so it is normal to see some error messages displayed on the console.
+
+If no summary or error message is displayed by `prove`, ensure that you have sufficient memory for running the tests.
 
 ## Transient Errors
 
@@ -132,11 +129,6 @@ Occasionally the BDD tests in `xt/66-cucumber` produce spurious errors. This is 
 # # Error while executing command: getElementTagName: An element command failed because the referenced element is no longer attached to the DOM.: {"errorMessage":"Element is no longer attached to the DOM","request":{"headers":{"Accept":"application/json","Connection":"TE, close","Content-Length":"2","Content-Type":"application/json; charset=utf-8","Host":"selenium:4422","TE":"deflate,gzip;q=0.3","User-Agent":"libwww-perl/6.15"},"httpVersion":"1.1","method":"GET","url":"/name","urlParsed":{"anchor":"","query":"","file":"name","directory":"/","path":"/name","relative":"/name","port":"","host":"","password":"","user":"","userInfo":"","authority":"","protocol":"","source":"/name","queryKey":{},"chunks":["name"]},"urlOriginal":"/session/54361530-e8b3-11e7-8f5e-4b60b5851240/element/:wdc:1514124257863/name"}} at /usr/local/share/perl/5.24.1/Selenium/Remote/Driver.pm line 327.
 # #  at /usr/local/share/perl/5.24.1/Selenium/Remote/Driver.pm line 327.
 ```
-
-## After an error
-
-If a test step fails, it is likely that the remaining test suite will not complete successfully and cruft will be left behind (for example the `lsmbtestdb` database, which is ordinarily dropped after a successful test run). To ensure a consistent environment, it's important to run the clean-up steps before each `prove` command as shown in the instructions above.
-
 
 # Capturing Screenshots
 
@@ -174,6 +166,9 @@ However, note that some tests require special database setup and must be bookend
 
 ## Show running containers
 `docker ps`
+
+## Show resource usage of running containers
+`docker stats`
 
 ## Stop ledgersmb containers
 `docker-compose -f ~/ledgersmb-dev-docker/docker-compose.yml down`
