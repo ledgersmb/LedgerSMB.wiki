@@ -130,6 +130,15 @@ Occasionally the BDD tests in `xt/66-cucumber` produce spurious errors. This is 
 # #  at /usr/local/share/perl/5.24.1/Selenium/Remote/Driver.pm line 327.
 ```
 
+# Viewing logs
+
+For Starman:
+`docker logs -f lsmb-master-devel`
+
+For the database:
+`docker logs -f postgres-lsmb-master-devel`
+
+
 # Capturing Screenshots
 
 When debugging a failing browser-based test, such as those in `xt/66-cucumber` it can be useful to capture "screenshots" from the virtual browser at each step of the test. This can be enabled be editing 
