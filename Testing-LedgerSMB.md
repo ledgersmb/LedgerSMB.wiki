@@ -82,7 +82,7 @@ docker-compose -f ~/ledgersmb-dev-docker/docker-compose.yml up -d # start
 
 # Running Tests
 
-The following steps will run the full test suite, skipping those tests tagged with `@wip` which are still being developed and expected to fail. It's useful to script these steps so they run consistently on each test run.
+The following steps will run the full test suite on master, skipping those tests tagged with `@wip` which are still being developed and expected to fail. It's useful to script these steps so they run consistently on each test run.
 
 ```
 # Restart the lsmb container to ensure Starman picks up
@@ -110,6 +110,28 @@ docker exec -ti lsmb-master-devel \
   --feature-option tags=~@wip \
   -r t/ xt/
 ```
+
+## Testing 1.5
+
+Testing ledgersmb 1.5 requires slightly different commands:
+
+```
+# Checkout 1.5 source
+cd ~/ledgersmb
+git checkout 1.5
+
+# Start containers
+LSMB_DEV_VERSION=1.5 docker-compose -f ~/ledgersmb-dev-docker/docker-compose.yml up -d
+
+# Set permissions so that tests can run
+chmod ugo+rwx t/var
+chmod ugo+rwx t/data
+chmod ugo+rw sql/modules/BLACKLIST
+
+# Run tests
+docker exec -ti lsmb-1.5-devel prove t xt
+```
+
 
 # Results
 
