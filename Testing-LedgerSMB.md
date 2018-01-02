@@ -76,7 +76,7 @@ chmod ugo+rwx ~/ledgersmb/screens  # so we can write screenshots
 
 # Start Ledgersmb containers
 cd ~/ledgersmb
-export LSMB_DEV_VERSION=master
+export LSMB_DEV_VERSION=master   # Used in setting container names
 docker-compose -f ~/ledgersmb-dev-docker/docker-compose.yml up -d # start
 ```
 
@@ -180,10 +180,10 @@ However, note that some tests require special database setup and must be bookend
 `docker stats`
 
 ## Stop ledgersmb containers
-`docker-compose -f ~/ledgersmb-dev-docker/docker-compose.yml down`
+`LSMB_DEV_VERSION=master docker-compose -f ~/ledgersmb-dev-docker/docker-compose.yml down`
 
 ## Update docker containers
-`docker-compose -f ~/ledgersmb-dev-docker/docker-compose.yml pull`
+`LSMB_DEV_VERSION=master docker-compose -f ~/ledgersmb-dev-docker/docker-compose.yml pull`
 
 
 # Contributing tests
