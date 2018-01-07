@@ -143,7 +143,9 @@ If no summary or error message is displayed by `prove`, ensure that you have suf
 
 ## Transient Errors
 
-Occasionally the BDD tests in `xt/66-cucumber` produce spurious errors. This is understood to be caused by the underlying DOM within the test browser being altered once the test is running. This is a timing issue and as such is difficult to replicate. If you encounter this issue, running the tests again will usually be successful. A typical error message is:
+Test failures and errors will result if there is insufficient memory or free disk space when the tests are run, particularly with the BDD tests in `xt/66-cucumber`.
+
+Occasionally the BDD tests produce spurious errors. This is understood to be caused by the underlying DOM within the test browser being altered once the test is running. This is a timing issue and as such is difficult to replicate. If you encounter this issue, running the tests again will usually be successful. A typical error message is:
 
 ```
 # #   Failed test 'Test compiled'
