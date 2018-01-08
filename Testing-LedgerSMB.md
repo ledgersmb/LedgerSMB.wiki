@@ -4,6 +4,8 @@ LedgerSMB includes tests which allow confirmation of a successful installation a
 
 During development - of code, or new tests - it can be useful to run the test suite locally. LedgerSMB provides a [Docker Compose](https://docs.docker.com/compose/) based test and development infrastructure to get up-and-running quickly.
 
+_**Development tests (found in `xt/`) should not be run against a production database server as these tests mess with roles and databases which could affect existing data.**_ General tests (found in `t/`) are safe to run against a production system and can be used to confirm correct installation.
+
 # Memory Requirements
 
 A minimum 4GB RAM is required to run tests using the Docker Compose containers (based on empirical testing). Insufficient memory will cause the tests to fail in non-obvious and inconsistent ways, for example the `prove` command may stop without completing all tests, yet display no error or status message.
