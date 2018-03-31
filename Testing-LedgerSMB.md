@@ -78,7 +78,6 @@ chmod ugo+rwx ~/ledgersmb/screens  # so we can write screenshots
 
 # Start Ledgersmb containers
 cd ~/ledgersmb
-export LSMB_DEV_VERSION=master   # Used in setting container names
 docker-compose -f ~/ledgersmb-dev-docker/docker-compose.yml up -d # start
 ```
 
@@ -89,11 +88,11 @@ The following steps will run the full test suite on master, skipping those tests
 ```
 # Restart the lsmb container to ensure Starman picks up
 # any code changes.
-docker restart lsmb-master-devel
+docker restart ledgersmbdevdocker_lsmb_1
 
 # Ensure necessary perl modules are installed
 # In case recent commits have introduced new dependencies
-docker exec -ti --user=root lsmb-master-devel \
+docker exec -ti --user=root ledgersmbdevdocker_lsmb_1 \
       cpanm \
       --quiet --notest \
       --with-develop \
@@ -106,7 +105,7 @@ docker exec -ti --user=root lsmb-master-devel \
 
 # Run standard and development tests
 # Skip tests tagged with @wip which are unfinished and would fail
-docker exec -ti lsmb-master-devel \
+docker exec -ti ledgersmbdevdocker_lsmb_1 \
   prove \
   --pgtap-option dbname=lsmbtestdb \
   --feature-option tags=~@wip \
@@ -159,10 +158,10 @@ Occasionally the BDD tests produce spurious errors. This is understood to be cau
 # Viewing logs
 
 For Starman:
-`docker logs -f lsmb-master-devel`
+`docker logs -f ledgersmbdevdocker_lsmb_1`
 
 For the database:
-`docker logs -f postgres-lsmb-master-devel`
+`docker logs -f ledgersmbdevdocker_db_1`
 
 
 # Capturing Screenshots
@@ -192,7 +191,7 @@ Using the default configuration, screenshots are written to the `screens/` direc
 
 In general, it is possible to run individual tests by specifying them to the `prove` command. For example:
 
-```docker exec -ti lsmb-master-devel prove --pgtap-option dbname=lsmbtestdb xt/07-pod.t```
+```docker exec -ti ledgersmbdevdocker_lsmb_1 prove --pgtap-option dbname=lsmbtestdb xt/07-pod.t```
 
 However, note that some tests require special database setup and must be bookended by `xt/40-dbsetup.t` and `xt/89-dropdb.t`. These sequencing rules are defined in `t/testrules.yml`.
 
@@ -206,10 +205,10 @@ However, note that some tests require special database setup and must be bookend
 `docker stats`
 
 ## Stop ledgersmb containers
-`LSMB_DEV_VERSION=master docker-compose -f ~/ledgersmb-dev-docker/docker-compose.yml down`
+`docker-compose -f ~/ledgersmb-dev-docker/docker-compose.yml down`
 
 ## Update docker containers
-`LSMB_DEV_VERSION=master docker-compose -f ~/ledgersmb-dev-docker/docker-compose.yml pull`
+`docker-compose -f ~/ledgersmb-dev-docker/docker-compose.yml pull`
 
 
 # Contributing tests
