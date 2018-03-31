@@ -122,7 +122,7 @@ cd ~/ledgersmb
 git checkout 1.5
 
 # Start containers
-LSMB_DEV_VERSION=1.5 docker-compose -f ~/ledgersmb-dev-docker/docker-compose.yml up -d
+docker-compose -f ~/ledgersmb-dev-docker/docker-compose.yml up -d
 
 # Set permissions so that tests can run
 chmod ugo+rwx t/var
@@ -130,7 +130,7 @@ chmod ugo+rwx t/data
 chmod ugo+rw sql/modules/BLACKLIST
 
 # Run tests
-docker exec -ti lsmb-1.5-devel prove t xt
+docker exec -ti ledgersmbdevdocker_lsmb_1 prove t xt
 ```
 
 
