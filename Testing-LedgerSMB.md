@@ -103,6 +103,12 @@ docker exec -ti --user=root ledgersmbdevdocker_lsmb_1 \
       --with-feature=edi \
       --installdeps .
 
+# Drop any test databases left over from previous failed or
+# aborted test runs. After a complete test run, test
+# xt/89-dropdb.t normally does this cleanup
+docker exec -ti --user=postgres ledgersmbdevdocker_db_1 psql -c 'DROP DATABASE IF EXISTS lsmbtest_database'
+docker exec -ti --user=postgres ledgersmbdevdocker_db_1 psql -c 'DROP DATABASE IF EXISTS lsmbtestdb'
+
 # Run standard and development tests
 # Skip tests tagged with @wip which are unfinished and would fail
 docker exec -ti ledgersmbdevdocker_lsmb_1 \
