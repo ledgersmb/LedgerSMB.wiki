@@ -10,6 +10,6 @@
  needs-documentation | 
  needs-triage |
  worksforme | A project member has tried to reproduce the problem indicated, but didn't succeed; said project member also believes that sufficient effort has been taken in order to close the issue due to lack of reproduction
- started | Work on this issue has started (but not yet completed)
+ started | Work on this issue has started and the issue is actively being worked on
  upstream | The problem exists (at least partially) in a dependency of the current project; the issue has been forwarded there
  wontfix | Even though the project acknowledges the problem/enhancement, it won't be addressed. Issues in this category can usually be closed immediately. Note that when closing an issue of this category, sufficient feedback is to be provided to the reporter when closing.
