@@ -9,6 +9,7 @@ When working toward a non-patch release, it's practical to use an issue to track
 # Post-Beta
 
 * [ ] Create stabilization branch
+* [ ] Create a new transifex resource for branch translation
 * [ ] Update the version number of the 'master' branch:
   * [ ] In setup.pm, add support to create databases of the version that 'master' becomes
   * [ ] In LedgerSMB.pm, increase the $VERSION variable
