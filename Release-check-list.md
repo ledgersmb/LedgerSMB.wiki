@@ -49,6 +49,5 @@ When working toward a non-patch release, it's practical to use an issue to track
 # Post release steps:
 
 * [ ] Update the screenshots
-  * [ ] Sourceforge
   * [ ] ledgersmb.org
 * [ ] Update new stable [repo](https://www.openhub.net/p/ledgersmb-stable/enlistments) and [badges](https://www.openhub.net/p/ledgersmb-stable/project_badges) url on OpenHUB
