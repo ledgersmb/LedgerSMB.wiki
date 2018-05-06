@@ -33,6 +33,7 @@ When working toward a non-patch release, it's practical to use an issue to track
 * [ ] Update README.md
 * [ ] Update [list of supported Perl versions](https://ledgersmb.org/faq/which-versions-perl-does-ledgersmb-support)
 * [ ] Update [list of supported PostgreSQL versions](https://ledgersmb.org/faq/installation/what-versions-postgresql-does-ledgersmb-support)
+* [ ] Add a taxonomy term to the `Release` taxonomy for the current and upcoming releases
 * [ ] Create installation documentation on ledgersmb.org
 * [ ] Create upgrade documentation on ledgersmb.org
 
