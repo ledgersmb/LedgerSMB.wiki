@@ -31,6 +31,8 @@ When working toward a non-patch release, it's practical to use an issue to track
 * [ ] Create one or more RC releases
 * [ ] Fix blocking findings
 * [ ] Update README.md
+* [ ] Update [list of supported Perl versions](https://ledgersmb.org/faq/which-versions-perl-does-ledgersmb-support)
+* [ ] Update [list of supported PostgreSQL versions](https://ledgersmb.org/faq/installation/what-versions-postgresql-does-ledgersmb-support)
 * [ ] Create installation documentation on ledgersmb.org
 * [ ] Create upgrade documentation on ledgersmb.org
 
