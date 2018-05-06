@@ -24,6 +24,10 @@ When working toward a non-patch release, it's practical to use an issue to track
 * [ ] Create the .0 release milestone
 * [ ] Assign the known issues to the release milestone
 * [ ] Make an announcement on the users, development and announcement lists for translators to become aware of the imminent release
+* [ ] Notify package maintainers of upcoming release
+  * [ ] Docker image
+  * [ ] Debian package
+  * [ ] (others??)
 * [ ] Create one or more RC releases
 * [ ] Fix blocking findings
 * [ ] Update README.md
