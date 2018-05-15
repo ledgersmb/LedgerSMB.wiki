@@ -37,6 +37,7 @@ When working toward a non-patch release, it's practical to use an issue to track
 * [ ] Add a taxonomy term to the `Release` taxonomy for the current and upcoming releases
 * [ ] Create installation documentation on ledgersmb.org
 * [ ] Create upgrade documentation on ledgersmb.org
+* [ ] Create [release notes](https://ledgersmb.org/content/16-release-notes) on ledgersmb.org
 
 # Just before release
 
