@@ -45,6 +45,7 @@ When working toward a non-patch release, it's practical to use an issue to track
 * [ ] Include the new release on the ledgersmb.org front page
 * [ ] Update the roadmap on ledgersmb.org
 * [ ] Review installation instructions on ledgersmb.org
+  * [ ] Including https://ledgersmb.org/content/installing-ledgersmb
 * [ ] Review README.md
 * [ ] Update the release date of the minor series in Changelog
 
