@@ -9,5 +9,5 @@ Currently, we have these topics of on-going discussion:
 * [eProcurement processes](eProcurement-processes)
 * [Dancer2 modules of interest](Dancer2-modules-of-interest)
 * [Proposed Admin DB](Proposed-Admin-DB)
-* [CII Best Practices LegerSMB issues, the road to Gold](CII-Best-Practices---LegerSMB-issues)
+* [CII Best Practices, the road to Gold](CII-Best-Practices---LegerSMB-issues)
 
