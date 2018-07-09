@@ -14,29 +14,31 @@ contributor license assignments
 https://www.owasp.org/index.php/Fuzzing
 
 
+###Security 
+Report Summary
+www.ledgersmb.org : Missing Headers
+ Strict-Transport-Security Content-Security-Policy X-Frame-Options X-XSS-Protection X-Content-Type-Options Referrer-Policy 
+ https://securityheaders.com/?q=https%3A%2F%2Fwww.ledgersmb.org
+ledgersmb.org: Missing Headers
+ https://securityheaders.com/?q=https%3A%2F%2Fledgersmb.org%2F
+
+
+
+
 ##Irc/Riot discussion: Jun 27-28 2018
 
 We should add :   Developer Certificate of Origin (DCO), https://developercertificate.org/ to the process and code
 
-ehuelsmann
-yea. that feels like a lot of red tape, really, to have to do that on every commit!
+ehuelsmann: yea. that feels like a lot of red tape, really, to have to do that on every commit!
 Can't I just say that "I hereby solemly swear that any code I commit is really mine"?
 
-hasorli
-"git directly supports a "signed-off" feature using "commit -s"
+hasorli: "git directly supports a "signed-off" feature using "commit -s"
 
-ehuelsmann
-yup. but then I have to remember to type git commit -s.
-I sometimes even forget [skip ci]
-forgetting skip ci isn't all that important, but it's annoying.
-forgetting -s will be important.
+ehuelsmann: yup. but then I have to remember to type git commit -s.
+I sometimes even forget [skip ci]. Forgetting skip ci isn't all that important, but it's annoying. Forgetting -s will be important.
 
-jame_mx
-I just usually sign tags ...
-
-ehuelsmann
-Jjame_mx: right. but this isn't about signing code to ensure authenticity.
-it's to "sign off on code, meaning it's yours to give away"
+jame_mx :I just usually sign tags ...
+ehuelsmann: Jjame_mx: right. but this isn't about signing code to ensure authenticity. It's to "sign off on code, meaning it's yours to give away"
 
 jame_mx
 I rally don't see the difference; that's already in the license.
