@@ -6,12 +6,15 @@ Accounts:
 
 |id|accno|description|is_temp|category|gifi|heading|contra|tax|obsolete
 |-|-|-|-|-|-|-|-|-|-|
+
+|1|11010|Bank Account|FALSE|A|110|2|FALSE|FALSE|FALSE
 |5|12100|Accounts Receivables|FALSE|A|120|3|FALSE|FALSE|FALSE
 |21|22100|OUTPUT GST|FALSE|L|220|10|FALSE|TRUE|FALSE
 |30|41100|Sales / Locks|FALSE|I|410|15|FALSE|FALSE|FALSE
 |31|41200|Sales / Computers|FALSE|I|410|15|FALSE|FALSE|FALSE
 |32|41300|Sales / Electronics|FALSE|I|410|15|FALSE|FALSE|FALSE
 |36|42100|Consulting|FALSE|I|420|16|FALSE|FALSE|FALSE
+|39|43200|Foreign Exchange Gain|FALSE|I|430|17|FALSE|FALSE|FALSE
 
 
 ## AR/AP transaction screen
@@ -80,6 +83,16 @@ Resulting database lines (acc_trans):
 
 
 ## Payment transactions
+
+Paying transaction 6 above, in full, at a rate of 1.1 where the original transaction was posted at a rate of 1.5, yields the transaction output below:
+
+|trans_id | chart_id | amount | transdate | source | cleared | fx_trans | memo | invoice_id | approved | cleared_on | reconciled_on | voucher_id | entry_id 
+|-|-|-|-|-|-|-|-|-|-|-|-|-|-|
+|6|1|-132|2018-08-27|cash |FALSE|FALSE|||TRUE||||65
+|6|1|-13.2|2018-08-27|cash |FALSE|TRUE|||TRUE||||66
+|6|5|132|2018-08-27|cash |FALSE|FALSE|||TRUE||||67
+|6|5|66.0|2018-08-27|cash |FALSE|TRUE|||TRUE||||68
+|6|39|-52.8|2018-08-27|cash |FALSE|FALSE|||TRUE||||69
 
 
 # Mapping acc_trans amounts
