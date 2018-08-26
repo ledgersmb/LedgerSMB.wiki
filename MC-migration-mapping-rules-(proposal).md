@@ -3,8 +3,8 @@ Mapping of 'amount' field from pre-MC to post-MC `acc_trans` table
 
 |  fx trans | fx ind | fx gain/loss acc | target   | description |
 |-----------|--------|------------------|----------|-------------|
-|     n     |   n/a  |   n/a            | fc + bc  |             |
-|     y     |    t   |    n             | fc       |             |
+|     n     |   n/a  |   n/a            | tc + bc  |             |
+|     y     |    t   |    n             | tc       |             |
 |     y     |    f   |    n             | bc       |             |
 |     y     |    f   |    y             | bc       | fx gain/loss adjustments post with an `f` fx_transaction instead of `t` ; this line compensates that  |
 |     y     |    f   |    y             | ERROR    |             |
@@ -13,6 +13,7 @@ Columns:
 * fx trans: transaction currency (curr field of ar, ap or gl tables) != default currency
 * fx ind: acc_trans.fx_transaction field value
 * fx gain/loss acc: `account.id` equals `fxgain_accno_id` or `fxloss_accno_id` from `defaults` table
+* target: the target can be amount_tc (tc, transaction currency), amount_bc (bc, 'base' currency = functional/default currency), both of these or the mapping hits an undefined case, ERROR
 
 
 # description of how the current schema works
