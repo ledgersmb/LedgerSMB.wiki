@@ -65,10 +65,19 @@ with the content of the `invoice` table:
 |6|6|3|Part 1|3|0|7.5|2|5|0|FALSE|ea|
 |7|6|3|Part 1|4|0|22.5|2|15|0|FALSE|ea|
 
-
-
-
 ## GL transactions
+
+![GL entry screen screenshot](https://docs.ledgersmb.org/gl.png)
+
+Resulting database lines (acc_trans):
+
+|trans_id | chart_id | amount | transdate | source | cleared | fx_trans | memo | invoice_id | approved | cleared_on | reconciled_on | voucher_id | entry_id 
+|-|-|-|-|-|-|-|-|-|-|-|-|-|-|
+|10|1|200|2018-08-26|''|FALSE|FALSE|''||TRUE||||57
+|10|1|150|2018-08-26|''|FALSE|TRUE|''||TRUE||||58
+|10|2|-200|2018-08-26|''|FALSE|FALSE|''||TRUE||||59
+|10|2|-150|2018-08-26|''|FALSE|TRUE|''||TRUE||||60
+
 
 ## Payment transactions
 
