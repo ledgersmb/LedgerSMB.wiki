@@ -9,10 +9,31 @@ Accounts:
 |5|12100|Accounts Receivables|FALSE|A|120|3|FALSE|FALSE|FALSE
 |21|22100|OUTPUT GST|FALSE|L|220|10|FALSE|TRUE|FALSE
 |30|41100|Sales / Locks|FALSE|I|410|15|FALSE|FALSE|FALSE
+|31|41200|Sales / Computers|FALSE|I|410|15|FALSE|FALSE|FALSE
+|32|41300|Sales / Electronics|FALSE|I|410|15|FALSE|FALSE|FALSE
 |36|42100|Consulting|FALSE|I|420|16|FALSE|FALSE|FALSE
 
 
 ## AR/AP transaction screen
+
+![Transaction screen screenshot](https://docs.ledgersmb.org/transaction.png)
+
+Results from the database (acc_trans table):
+
+|trans_id | chart_id | amount | transdate | source | cleared | fx_trans | memo | invoice_id | approved | cleared_on | reconciled_on | voucher_id | entry_id 
+|-|-|-|-|-|-|-|-|-|-|-|-|-|-|
+|8|30|15|2018-08-26||FALSE|FALSE|''||TRUE||||37
+|8|30|7.5|2018-08-26||FALSE|TRUE|''||TRUE||||38
+|8|31|200|2018-08-26||FALSE|FALSE|''||TRUE||||39
+|8|31|100|2018-08-26||FALSE|TRUE|''||TRUE||||40
+|8|32|150|2018-08-26||FALSE|FALSE|''||TRUE||||41
+|8|32|75|2018-08-26||FALSE|TRUE|''||TRUE||||42
+|8|21|36.5|2018-08-26||FALSE|FALSE|||TRUE||||43
+|8|21|18.25|2018-08-26||FALSE|TRUE|||TRUE||||44
+|8|5|-401.5|2018-08-26||FALSE|FALSE|||TRUE||||45
+|8|5|-200.75|2018-08-26||FALSE|FALSE|||TRUE||||46
+
+
 
 ## AR/AP Invoices (and credit/debit notes)
 
