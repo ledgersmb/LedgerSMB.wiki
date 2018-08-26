@@ -22,16 +22,17 @@ Results from the database (acc_trans table):
 
 |trans_id | chart_id | amount | transdate | source | cleared | fx_trans | memo | invoice_id | approved | cleared_on | reconciled_on | voucher_id | entry_id 
 |-|-|-|-|-|-|-|-|-|-|-|-|-|-|
-|8|30|15|2018-08-26||FALSE|FALSE|''||TRUE||||37
-|8|30|7.5|2018-08-26||FALSE|TRUE|''||TRUE||||38
-|8|31|200|2018-08-26||FALSE|FALSE|''||TRUE||||39
-|8|31|100|2018-08-26||FALSE|TRUE|''||TRUE||||40
-|8|32|150|2018-08-26||FALSE|FALSE|''||TRUE||||41
-|8|32|75|2018-08-26||FALSE|TRUE|''||TRUE||||42
-|8|21|36.5|2018-08-26||FALSE|FALSE|||TRUE||||43
-|8|21|18.25|2018-08-26||FALSE|TRUE|||TRUE||||44
-|8|5|-401.5|2018-08-26||FALSE|FALSE|||TRUE||||45
-|8|5|-200.75|2018-08-26||FALSE|FALSE|||TRUE||||46
+|9|30|15|2018-08-26||FALSE|FALSE|''||TRUE||||47
+|9|30|7.5|2018-08-26||FALSE|TRUE|''||TRUE||||48
+|9|31|200|2018-08-26||FALSE|FALSE|''||TRUE||||49
+|9|31|100|2018-08-26||FALSE|TRUE|''||TRUE||||50
+|9|31|150|2018-08-26||FALSE|FALSE|''||TRUE||||51
+|9|31|75|2018-08-26||FALSE|TRUE|''||TRUE||||52
+|9|21|36.5|2018-08-26||FALSE|FALSE|||TRUE||||53
+|9|21|18.25|2018-08-26||FALSE|TRUE|||TRUE||||54
+|9|5|-401.5|2018-08-26||FALSE|FALSE|||TRUE||||55
+|9|5|-200.75|2018-08-26||FALSE|FALSE|||TRUE||||56
+
 
 
 
