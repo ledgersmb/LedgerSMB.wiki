@@ -2,6 +2,16 @@
 
 All FX transactions entered. base currency: AUD; foreign currency EUR.
 
+Accounts:
+
+|id|accno|description|is_temp|category|gifi|heading|contra|tax|obsolete
+|-|-|-|-|-|-|-|-|-|-|
+|5|12100|Accounts Receivables|FALSE|A|120|3|FALSE|FALSE|FALSE
+|21|22100|OUTPUT GST|FALSE|L|220|10|FALSE|TRUE|FALSE
+|30|41100|Sales / Locks|FALSE|I|410|15|FALSE|FALSE|FALSE
+|36|42100|Consulting|FALSE|I|420|16|FALSE|FALSE|FALSE
+
+
 ## AR/AP transaction screen
 
 ## AR/AP Invoices (and credit/debit notes)
