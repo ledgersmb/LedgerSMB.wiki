@@ -9,7 +9,7 @@
 ## Payment transactions
 
 
-# acc_trans amounts
+# Mapping acc_trans amounts
 
 Mapping of 'amount' field from pre-MC to post-MC `acc_trans` table
 
@@ -50,7 +50,7 @@ in order to record that transaction, LSMB generates 2 rows, with GBP being the c
 |   12  |   AP |   100  |  GBP |  100  |
 |   12  |   AP |     50  |  GBP |   0   |
 
-# acc_trans currency
+# Mapping acc_trans currency
 
 `acc_trans.curr` will be filled with (ar/ap/gl).curr.
 
