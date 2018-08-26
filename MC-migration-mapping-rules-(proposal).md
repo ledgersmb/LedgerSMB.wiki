@@ -6,7 +6,6 @@ Accounts:
 
 |id|accno|description|is_temp|category|gifi|heading|contra|tax|obsolete
 |-|-|-|-|-|-|-|-|-|-|
-
 |1|11010|Bank Account|FALSE|A|110|2|FALSE|FALSE|FALSE
 |5|12100|Accounts Receivables|FALSE|A|120|3|FALSE|FALSE|FALSE
 |21|22100|OUTPUT GST|FALSE|L|220|10|FALSE|TRUE|FALSE
