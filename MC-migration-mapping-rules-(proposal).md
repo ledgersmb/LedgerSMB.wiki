@@ -34,6 +34,16 @@ Results from the database (acc_trans table):
 |6|5|-66|2018-08-26||FALSE|TRUE|||TRUE||||30
 |6|21|18|2018-08-26||FALSE|FALSE|||TRUE||||31
 
+with the content of the `invoice` table:
+
+id|trans_id|parts_id|description|qty|allocated|sellprice|precision|fxsellprice|discount|assemblyitem|unit|
+|-|-|-|-|-|-|-|-|-|-|-|-|-|-|-|-|
+4|6|4|Service 1|1|0|22.5|2|15|0|FALSE|ea|
+5|6|4|Service 1|1|0|45|2|30|0|FALSE|ea|
+6|6|3|Part 1|3|0|7.5|2|5|0|FALSE|ea|
+7|6|3|Part 1|4|0|22.5|2|15|0|FALSE|ea|
+
+
 
 
 ## GL transactions
