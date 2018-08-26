@@ -1,3 +1,5 @@
+# acc_trans amounts
+
 Mapping of 'amount' field from pre-MC to post-MC `acc_trans` table
 
 
@@ -16,7 +18,7 @@ Columns:
 * target: the target can be amount_tc (tc, transaction currency), amount_bc (bc, 'base' currency = functional/default currency), both of these or the mapping hits an undefined case, ERROR
 
 
-# description of how the current schema works
+## description of how the current schema works
 
 The text below should provide some context for the mapping table above.
 
@@ -30,9 +32,14 @@ in order to record that transaction, LSMB generates 2 rows, with GBP being the c
 |   12  |   AP |   100  |   f   |
 |   12  |   AP |     50  |   t   |
 
-## Applying the mapping rules above
+### Applying the mapping rules above
 
 | trans_id | account | amount_bc | curr | amount_tc |
 |----|----|---|---|---|
 |   12  |   AP |   100  |  GBP |  100  |
 |   12  |   AP |     50  |  GBP |   0   |
+
+# acc_trans currency
+
+`acc_trans.curr` will be filled with (ar/ap/gl).curr.
+
