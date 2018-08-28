@@ -107,27 +107,40 @@ Other scenarios to be considered:
 1. Transactions with multiple payments (on a single day)
 1. Transactions with payment on the same day as the transaction creation
 
-# Mapping acc_trans amounts
+# Resulting mapping of amounts
 
-Mapping of 'amount' field from pre-MC to post-MC `acc_trans` table
+Pseudo code:
+
+```plain
+
+FOREACH tx-line IN <lines-of-txns-with-fx_transaction-sorted-by "entry_id">
+   IF <last-line>.<fx_transaction> == false && <this-line>.<fx_transaction> == true THEN
+      IF <all-line-fields-between-last-and-current-line-equal-except-amount-and-entry_id> THEN
+         amount_tc := <last_line>.<amount>;
+         amount_bc := <last_line>.<amount> + <this_line>.<amount>;
+         curr := <txn>.<curr>;
+         <update current line>;
+         <batch last line for deletion>;
+      END IF
+   ELSEIF <this-line>.<chart_id> IN (<fx_gain_chart_id>, <fx_loss_chart_id>) THEN
+      amount_tc := 0;
+      amount_bc := <this_line>.<amount>;
+      curr := <txn>.<curr>;
+      <update current line>;
+   END IF
+
+END FOR
+
+FOR <all-lines-where amount_bc=null (implies amount_tc=null)>
+   amount_bc := amount;
+   amount_tc := amount;
+   curr := <default_curr>;
+END FOR
+
+```
 
 
-|  fx trans | fx ind | fx gain/loss acc | target   | description |
-|-----------|--------|------------------|----------|-------------|
-|     n     |   n/a  |   n/a            | tc + bc  |             |
-|     y     |    t   |    n             | tc       |             |
-|     y     |    f   |    n             | bc       |             |
-|     y     |    f   |    y             | bc       | fx gain/loss adjustments post with an `f` fx_transaction instead of `t` ; this line compensates that  |
-|     y     |    f   |    y             | ERROR    |             |
-
-Columns:
-* fx trans: transaction currency (curr field of ar, ap or gl tables) != default currency
-* fx ind: acc_trans.fx_transaction field value
-* fx gain/loss acc: `account.id` equals `fxgain_accno_id` or `fxloss_accno_id` from `defaults` table
-* target: the target can be amount_tc (tc, transaction currency), amount_bc (bc, 'base' currency = functional/default currency), both of these or the mapping hits an undefined case, ERROR
-
-
-## description of how the current schema works
+# Description of how the current schema works
 
 The text below should provide some context for the mapping table above.
 
@@ -148,7 +161,4 @@ in order to record that transaction, LSMB generates 2 rows, with GBP being the c
 |   12  |   AP |   100  |  GBP |  100  |
 |   12  |   AP |     50  |  GBP |   0   |
 
-# Mapping acc_trans currency
-
-`acc_trans.curr` will be filled with (ar/ap/gl).curr.
 
