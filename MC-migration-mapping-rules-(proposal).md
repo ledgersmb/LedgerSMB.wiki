@@ -114,13 +114,13 @@ Pseudo code:
 ```plain
 
 FOREACH tx-line IN <lines-of-txns-with-fx_transaction-sorted-by "entry_id">
-   IF <last-line>.<fx_transaction> == false && <this-line>.<fx_transaction> == true THEN
+   IF <previous-line>.<fx_transaction> == false && <this-line>.<fx_transaction> == true THEN
       IF <all-line-fields-between-last-and-current-line-equal-except-amount-and-entry_id> THEN
-         amount_tc := <last_line>.<amount>;
-         amount_bc := <last_line>.<amount> + <this_line>.<amount>;
+         amount_tc := <previous_line>.<amount>;
+         amount_bc := <previous_line>.<amount> + <this_line>.<amount>;
          curr := <txn>.<curr>;
          <update current line>;
-         <batch last line for deletion>;
+         <batch previous line for deletion>;
       END IF
    ELSEIF <this-line>.<chart_id> IN (<fx_gain_chart_id>, <fx_loss_chart_id>) THEN
       amount_tc := 0;
