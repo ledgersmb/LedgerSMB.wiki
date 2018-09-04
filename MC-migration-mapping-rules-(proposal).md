@@ -161,4 +161,127 @@ in order to record that transaction, LSMB generates 2 rows, with GBP being the c
 |   12  |   AP |   100  |  GBP |  100  |
 |   12  |   AP |     50  |  GBP |   0   |
 
+# Proposed PL/pgSQL implementation
 
+```sql
+DO  language plpgsql $migrate$
+DECLARE
+  prev_set boolean;
+  prev record;
+  line record;
+  lines CURSOR FOR
+     SELECT acc.*
+       FROM acc_trans acc
+      WHERE EXISTS (SELECT 1 FROM acc_trans exi
+                     WHERE fx_transaction AND acc.trans_id = exi.trans_id)
+     ORDER BY entry_id
+     FOR UPDATE;
+  fx_accnos int[];
+BEGIN
+  prev_set := false;
+
+  SELECT array_agg(value::int)::int[] INTO fx_accnos
+    FROM defaults
+   WHERE setting_key IN ('fxgain_accno_id', 'fxloss_accno_id');
+
+  CREATE TEMPORARY TABLE lines_to_delete (id int);
+
+  FOR line IN lines
+  LOOP
+     -- start by considering the fx_accnos: if we'd start filling
+     -- the 'prev' buffer, we risk skipping the fx_accnos line,
+     -- when that comes as the first line (and since there's only
+     -- one of those, it will never match the 'prev' criterion)
+     IF line.chart_id = ANY(fx_accnos) THEN
+        UPDATE acc_trans
+           SET amount_bc = amount,
+               amount_tc = 0,
+               curr = (select curr from ar where ar.id = acc_trans.trans_id
+                       union all
+                       select curr from ap where ap.id = acc_trans.trans_id)
+         WHERE CURRENT OF lines;
+     END IF;
+
+     IF NOT prev_set THEN
+        prev := line;
+        prev_set := true;
+        CONTINUE;
+     END IF;
+
+     IF prev.trans_id = line.trans_id
+          AND prev.chart_id = line.chart_id
+          AND prev.transdate = line.transdate
+          -- deliberately skipped 'amount'
+          AND prev.source = line.source
+          AND prev.cleared = line.cleared
+          AND (NOT prev.fx_transaction) = line.fx_transaction
+          AND prev.memo = line.memo
+          AND prev.invoice_id = line.invoice_id
+          AND prev.approved = line.approved
+          AND prev.cleared_on = line.cleared_on
+          AND prev.reconciled_on = line.reconciled_on
+          AND prev.voucher_id = line.voucher_id
+          AND (prev.entry_id + 1) = line.entry_id THEN
+
+        -- before potentially switching them around (loosing track of
+        -- what the 'trans_id' value of the current record is), we need
+        -- to make sure to remove the 'prev' line, because we'll
+        -- *update* the current line (which we absolutely *don't*
+        -- want to delete
+        INSERT INTO lines_to_delete (id) VALUES (prev.entry_id);
+
+        IF prev.fx_transaction THEN
+           DECLARE
+              temp record;
+           BEGIN
+              temp := prev;
+              prev := line;
+              line := temp;
+           END;
+        END IF;
+
+        UPDATE acc_trans
+           SET amount_tc = prev.amount,
+               amount_bc = prev.amount + line.amount,
+               curr = (select curr from ar where ar.id = acc_trans.trans_id
+                       union all
+                       select curr from ap where ap.id = acc_trans.trans_id)
+         WHERE CURRENT OF lines;
+
+     END IF;
+  END LOOP;
+
+  DELETE FROM acc_trans
+   WHERE EXISTS (SELECT 1 FROM lines_to_delete
+                  WHERE lines_to_delete.id = acc_trans.entry_id);
+
+  UPDATE acc_trans
+     SET amount_bc = amount,
+         amount_tc = amount,
+         curr = (select curr from ar where acc_trans.trans_id = ar.id)
+   WHERE EXISTS (select 1 from ar where acc_trans.trans_id = ar.id);
+
+
+  UPDATE acc_trans
+     SET amount_bc = amount,
+         amount_tc = amount,
+         curr = (select curr from ap where acc_trans.trans_id = ap.id)
+   WHERE EXISTS (select 1 from ap where acc_trans.trans_id = ap.id);
+
+  -- since there's no currency stored with GL transactions,
+  -- users will need to manually edit any GL transactions where one of
+  -- the lines has an fx_transaction flag set.
+  -- I seriously hope nobody ever did that!
+  -- Nonetheless, we'll provide infrastructure to untangle the mess.
+  UPDATE acc_trans
+     SET amount_bc = amount,
+         amount_tc = amount,
+         curr = defaults_get_defaultcurrency()
+   WHERE NOT EXISTS (select 1 from gl
+                      where acc_trans.trans_id = gl.id
+                            and fx_transaction);
+
+
+END;
+$migrate$;
+```
