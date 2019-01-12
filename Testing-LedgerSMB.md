@@ -67,7 +67,7 @@ git submodule init
 git submodule update
 
 # Use config for 'unbuilt' dojo
-cp ~/ledgersmb/conf/ledgersmb.conf.unbuilt-dojo ~/ledgersmb/ledgersmb.conf
+cp ~/ledgersmb/doc/conf/ledgersmb.conf.unbuilt-dojo ~/ledgersmb/ledgersmb.conf
 
 # Create a directory for screenshots
 mkdir ~/ledgersmb/screens
