@@ -92,7 +92,7 @@ docker restart ledgersmbdevdocker_lsmb_1
 
 # Ensure necessary perl modules are installed
 # In case recent commits have introduced new dependencies
-docker exec -ti --user=root ledgersmbdevdocker_lsmb_1 \
+docker exec -ti --user=root ledgersmb-dev-docker_lsmb_1 \
       cpanm \
       --quiet --notest \
       --with-develop \
@@ -106,12 +106,12 @@ docker exec -ti --user=root ledgersmbdevdocker_lsmb_1 \
 # Drop any test databases left over from previous failed or
 # aborted test runs. After a complete test run, test
 # xt/89-dropdb.t normally does this cleanup
-docker exec -ti --user=postgres ledgersmbdevdocker_db_1 psql -c 'DROP DATABASE IF EXISTS lsmbtest_database'
-docker exec -ti --user=postgres ledgersmbdevdocker_db_1 psql -c 'DROP DATABASE IF EXISTS lsmbtestdb'
+docker exec -ti --user=postgres ledgersmb-dev-docker_db_1 psql -c 'DROP DATABASE IF EXISTS lsmbtest_database'
+docker exec -ti --user=postgres ledgersmb-dev-docker_db_1 psql -c 'DROP DATABASE IF EXISTS lsmbtestdb'
 
 # Run standard and development tests
 # Skip tests tagged with @wip which are unfinished and would fail
-docker exec -ti ledgersmbdevdocker_lsmb_1 \
+docker exec -ti ledgersmb-dev-docker_lsmb_1 \
   prove \
   --pgtap-option dbname=lsmbtestdb \
   --feature-option tags=~@wip \
@@ -136,7 +136,7 @@ chmod ugo+rwx t/data
 chmod ugo+rw sql/modules/BLACKLIST
 
 # Run tests
-docker exec -ti ledgersmbdevdocker_lsmb_1 prove t xt
+docker exec -ti ledgersmb-dev-docker_lsmb_1 prove t xt
 ```
 
 
@@ -164,10 +164,10 @@ Occasionally the BDD tests produce spurious errors. This is understood to be cau
 # Viewing logs
 
 For Starman:
-`docker logs -f ledgersmbdevdocker_lsmb_1`
+`docker logs -f ledgersmb-dev-docker_lsmb_1`
 
 For the database:
-`docker logs -f ledgersmbdevdocker_db_1`
+`docker logs -f ledgersmb-dev-docker_db_1`
 
 
 # Capturing Screenshots
@@ -197,7 +197,7 @@ Using the default configuration, screenshots are written to the `screens/` direc
 
 In general, it is possible to run individual tests by specifying them to the `prove` command. For example:
 
-```docker exec -ti ledgersmbdevdocker_lsmb_1 prove --pgtap-option dbname=lsmbtestdb xt/07-pod.t```
+```docker exec -ti ledgersmb-dev-docker_lsmb_1 prove --pgtap-option dbname=lsmbtestdb xt/07.1-pod.t```
 
 However, note that some tests require special database setup and must be bookended by `xt/40-dbsetup.t` and `xt/89-dropdb.t`. These sequencing rules are defined in `t/testrules.yml`.
 
