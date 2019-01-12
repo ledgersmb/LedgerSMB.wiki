@@ -83,12 +83,23 @@ docker-compose -f ~/ledgersmb-dev-docker/docker-compose.yml up -d # start
 
 # Running Tests
 
-The following steps will run the full test suite on master, skipping those tests tagged with `@wip` which are still being developed and expected to fail. It's useful to script these steps so they run consistently on each test run.
+The following command will run the full test suite on master, skipping those tests tagged with `@wip` which are still being developed and expected to fail.
+
+```
+docker exec -ti ledgersmb-dev-docker_lsmb_1 \
+  prove \
+  --pgtap-option dbname=lsmbtestdb \
+  --feature-option tags=~@wip \
+  -r t/ xt/
+```
+
+If tests fail after making significant changes, it can be useful to normalise the test environment,
+using the following commands, which provide a consistent stating point for the tests:
 
 ```
 # Restart the lsmb container to ensure Starman picks up
 # any code changes.
-docker restart ledgersmbdevdocker_lsmb_1
+docker restart ledgersmb-dev-docker_lsmb_1
 
 # Ensure necessary perl modules are installed
 # In case recent commits have introduced new dependencies
@@ -108,14 +119,6 @@ docker exec -ti --user=root ledgersmb-dev-docker_lsmb_1 \
 # xt/89-dropdb.t normally does this cleanup
 docker exec -ti --user=postgres ledgersmb-dev-docker_db_1 psql -c 'DROP DATABASE IF EXISTS lsmbtest_database'
 docker exec -ti --user=postgres ledgersmb-dev-docker_db_1 psql -c 'DROP DATABASE IF EXISTS lsmbtestdb'
-
-# Run standard and development tests
-# Skip tests tagged with @wip which are unfinished and would fail
-docker exec -ti ledgersmb-dev-docker_lsmb_1 \
-  prove \
-  --pgtap-option dbname=lsmbtestdb \
-  --feature-option tags=~@wip \
-  -r t/ xt/
 ```
 
 ## Testing 1.5
