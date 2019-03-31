@@ -71,3 +71,12 @@ The XML parser will have the following configuration items:
 
 Based on the configuration of the parser, post-process the input stream to correct the sign of the `amount` value.
 
+
+# Matching transaction data with existing payments
+
+... Most of this topic already works as part of the reconciliation implemented. More documentation and a bit of configuration (for flexibility) is required, but remains to be specified ...
+
+
+# Matching remaining transactions with open items to generate payments
+
+TODO
