@@ -7,6 +7,7 @@ From discussion it seems that basic components of a workflow to import transacti
 1. Parsing bank statements into "meaningful transaction data"
 2. Matching the transaction data with existing payments
 3. Matching remaining transactions with remaining open items to generate payments
+4. Matching unmatched transactions with template transactions
 
 (2) is in place for the bank reconciliation. The bank reconciliation functionality is probably under-utilized, as (1) is available only as custom code (for which there's very little documentation), very few installations are likely to use this functionality. (3) is new functionality that needs to be realized completely.
 
@@ -78,5 +79,40 @@ Based on the configuration of the parser, post-process the input stream to corre
 
 
 # Matching remaining transactions with open items to generate payments
+
+The process of matching the remaining transactions with open items (with the goal to create payments) is one that likely requires either explicit matching rules. Other options to map inputs to available items could include Bayesian statistics (like SpamAssassin).
+
+For now, we consider these two options:
+
+1. Explicitly configured, rule-based matching 
+2. Bayesian matching, derived from user classification
+
+## Configuration
+
+### Explicitly configured rule-based matching
+
+This kind of matching would require extensive configuration, linking a wide range of possible inputs from the bank statement to a set of open items (for which values such as PO #, order # and invoice # differ for each one).
+
+To support this kind of functionality, likely some kind of rule-definition means needs to be developed with an engine being able to execute these rules for each combination of input lines and rules and open items.
+
+### Bayesian matching
+
+While this mechanism is assumed to need a lot less configuration (explicit), research is required from the LedgerSMB development team regarding tokenisation of bank account inputs and association of statistics with different (classes of) open items. [Note that these classes are hard to define during development; they're likely dependent on the use-case.]
+
+While there's little configuration to be created explicitly, there's a lot of statistical data to be stored, to be used on the next iteration of reconciliation.
+
+NOTE[1]: What to do when there's a benefit to sharing the statistics across companies?
+NOTE[2]: A design is needed for storing and updating the statistical data.
+NOTE[3]: Statistical research is required to determine on what level statistics need to be stored (do we need to store stats per counterparty? If not, what other level of granularity makes sense? ECA?)
+
+## Input
+
+The process takes as its input one line of the payment input file and looks up from the database all open items before the value/book date of the input line.
+
+## Output
+
+The process produces one or more eligible open items for which the input could be a payment. The output will be handled by an operator; in case of multiple eligible items, the operator will select an appropriate one -- in case of a single one, the match will need to be reviewed. 
+
+# Matching unmatched transactions with transaction templates
 
 TODO
