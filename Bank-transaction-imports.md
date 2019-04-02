@@ -105,6 +105,10 @@ Today, the procedure works as follows:
 
 **TODO**
 
+A pre-condition for this procedure should be that any transactions that have been reversed or are themselves reversals, should be excluded from the procedure matching payments/bank account transactions with the bank data.
+
+Another pre-condition is that we decide how payments are supposed to be corrected or how withheld bank charges should be incorporated into "additional postings" adding to payments.
+
 Options:
 
 1. Configurable rule-engine applying matching criteria in order of relevance
