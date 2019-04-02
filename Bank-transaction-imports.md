@@ -75,8 +75,34 @@ Based on the configuration of the parser, post-process the input stream to corre
 
 # Matching transaction data with existing payments
 
-... Most of this topic already works as part of the reconciliation implemented. More documentation and a bit of configuration (for flexibility) is required, but remains to be specified ...
+## Existing procedure
 
+Today, the procedure works as follows:
+
+1. Estimate which transactions of the same `transdate` on the payments account can be grouped into "estimated payments", split by type of transaction (`ar`,`ap`,`gl`), `memo` description and payment batch ("voucher")
+   1. group transaction lines with the same `source` field value (in `acc_trans`), or
+   2. lacking a source, group lines with the same `entity_credit_account` (in case of `ar` or `ap` records) or `reference` (in case of a `gl` record)
+2. One-by-one add the lines of the bank statement to the reconciliation data set (the output of [1]):
+   1. If the input source number (`scn`) is a number only, prefix it with the check-prefix
+   2. If the (prefixed) source number *is* provided:
+      1. Find the number of to-be-reconciled transactions for which the `transdate` and `source` match the 'posting date' and (prefixed) 'scn' from the bank account [original-set]
+      2. If the count equals zero (0), create an additional 'to be reconciled' record
+      3. If the count equals one (1), update the 'to be reconciled' record, marking it 'cleared'
+      4. If the count is higher, do these additional steps:
+         1. Find the number of to-be-reconciled transactions for which the `transdate`, `source` and `amount` match the values from the bank account
+         2. If the count equals zero (0), find the first match of the original-set (ordered by amount)  
+            and mark the identified record as 'cleared'
+         3. If the count equals one (1), mark the identified record as 'cleared'
+         4. If the count is higher, select the first of the records found and mark that one as 'cleared'
+   3. If the (prefixed) source *isn't* provided:
+      1. Find the number of to-be-reconciled transactions for which `transdate` and `amount` match the bank-provided data *and* the `source` doesn't start with the check-prefix
+      2. If the count equals zero (0), create an additional 'to be reconciled' record
+      3. If the count equals one (1), update that record, marking it 'cleared'
+      4. If the count is higher, select the first matching record and mark that one as 'cleared'
+
+## Proposed replacement procedure
+
+**TODO**
 
 # Matching remaining transactions with open items to generate payments
 
