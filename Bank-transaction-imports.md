@@ -80,6 +80,10 @@ Based on the configuration of the parser, post-process the input stream to corre
 
 # Matching remaining transactions with open items to generate payments
 
+TODO
+
+# Matching unmatched transactions with transaction templates
+
 The process of matching the remaining transactions with open items (with the goal to create payments) is one that likely requires either explicit matching rules. Other options to map inputs to available items could include Bayesian statistics (like SpamAssassin).
 
 For now, we consider these two options:
@@ -112,7 +116,3 @@ The process takes as its input one line of the payment input file and looks up f
 ## Output
 
 The process produces one or more eligible open items for which the input could be a payment. The output will be handled by an operator; in case of multiple eligible items, the operator will select an appropriate one -- in case of a single one, the match will need to be reviewed. 
-
-# Matching unmatched transactions with transaction templates
-
-TODO
