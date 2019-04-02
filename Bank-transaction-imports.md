@@ -105,6 +105,20 @@ Today, the procedure works as follows:
 
 **TODO**
 
+Options:
+
+1. Configurable rule-engine applying matching criteria in order of relevance
+2. Pre-coded matching with bayes statistics learning the algorithm which equalities/similarities are more important than others (are being overridden more often than others)
+
+### Initial generation of the set of transactions to-be-reconciled
+
+### Adding to the set of transactions due to new postings
+
+### Dealing with records in the bank statement not in the ledger
+
+
+
+
 # Matching remaining transactions with open items to generate payments
 
 TODO
