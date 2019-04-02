@@ -82,7 +82,8 @@ Today, the procedure works as follows:
 1. Estimate which transactions of the same `transdate` on the payments account can be grouped into "estimated payments", split by type of transaction (`ar`,`ap`,`gl`), `memo` description and payment batch ("voucher")
    1. group transaction lines with the same `source` field value (in `acc_trans`), or
    2. lacking a source, group lines with the same `entity_credit_account` (in case of `ar` or `ap` records) or `reference` (in case of a `gl` record)
-2. One-by-one add the lines of the bank statement to the reconciliation data set (the output of [1]):
+2. Add the estimated payments to the reconciliation set as "transactions to-be-reconciled"
+3. One-by-one add the lines of the bank statement to the reconciliation data set (the output of [1]):
    1. If the input source number (`scn`) is a number only, prefix it with the check-prefix
    2. If the (prefixed) source number *is* provided:
       1. Find the number of to-be-reconciled transactions for which the `transdate` and `source` match the 'posting date' and (prefixed) 'scn' from the bank account [original-set]
