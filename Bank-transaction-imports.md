@@ -101,9 +101,9 @@ While this mechanism is assumed to need a lot less configuration (explicit), res
 
 While there's little configuration to be created explicitly, there's a lot of statistical data to be stored, to be used on the next iteration of reconciliation.
 
-NOTE[1]: What to do when there's a benefit to sharing the statistics across companies?
-NOTE[2]: A design is needed for storing and updating the statistical data.
-NOTE[3]: Statistical research is required to determine on what level statistics need to be stored (do we need to store stats per counterparty? If not, what other level of granularity makes sense? ECA?)
+NOTE[1]: What to do when there's a benefit to sharing the statistics across companies?  
+NOTE[2]: A design is needed for storing and updating the statistical data.  
+NOTE[3]: Statistical research is required to determine on what level statistics need to be stored (do we need to store stats per counterparty? If not, what other level of granularity makes sense? ECA?)  
 
 ## Input
 
