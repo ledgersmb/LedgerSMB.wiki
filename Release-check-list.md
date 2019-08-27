@@ -15,7 +15,6 @@ When working toward a non-patch release, it's practical to use an issue to track
   * [ ] In setup.pm, add support to create databases of the version that 'master' becomes
   * [ ] In LedgerSMB.pm, increase the $VERSION variable
   * [ ] In LedgerSMB::Form, increase the $VERSION variable
-  * [ ] In sql/Pg-database.sql, increase the `version` setting key in the `defaults` table
   * [ ] In bin/ledgersmb-server.psgi, adjust the version-check regex
   * [ ] In locale/LedgerSMB.pot, adjust the Project-Id
   * [ ] In t/data/Is_LSMB_running.html, increase the version text
