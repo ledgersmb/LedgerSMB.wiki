@@ -8,5 +8,6 @@ Table of Contents
  6. [State Engine](Topic-State-engine)
  7. [Taxes](Topic-Taxes)
  8. [Reconciliation](Topic-Reconciliation)
+ 9. [Fixed assets](Topic-Fixed-assets)
 
 This is the forward-looking design guide for the financial side of LedgerSMB.  Each topic is decided into requirements.  Requirements will include strategic requirements (documented in a general documentation style) and operational requirements written in a BDD-style.  As we get into implementation, component design will be more likely documented in the POD in the related modules and unit tests will be considered primary (not guaranteeing we will write the BDD tests).
