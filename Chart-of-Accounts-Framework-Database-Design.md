@@ -35,6 +35,9 @@ Proposed table structure:
 
     ALTER TABLE coa_translation ADD CHECK NOINHERIT (FALSE);
 
+
+I'm loving the account structure with the nodes being a generalization of the headers/accounts. This needs some further explaining though:
+
     -- contexts
     CREATE TABLE account_context (
         id serial not null unique,
