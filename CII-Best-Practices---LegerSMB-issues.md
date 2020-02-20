@@ -14,7 +14,7 @@ contributor license assignments
 https://www.owasp.org/index.php/Fuzzing
 
 
-###Security 
+### Security 
 Report Summary
 www.ledgersmb.org : Missing Headers
  Strict-Transport-Security Content-Security-Policy X-Frame-Options X-XSS-Protection X-Content-Type-Options Referrer-Policy 
@@ -22,11 +22,13 @@ www.ledgersmb.org : Missing Headers
 ledgersmb.org: Missing Headers
  https://securityheaders.com/?q=https%3A%2F%2Fledgersmb.org%2F
 
-# Implement Code scanning 
-# Javascript scanning implemented (2020) : https://lgtm.com/projects/g/ledgersmb/LedgerSMB
+### Implement Code scanning 
+
+ Javascript scanning implemented (2020) : https://lgtm.com/projects/g/ledgersmb/LedgerSMB
 
 
-##Irc/Riot discussion: Jun 27-28 2018
+
+## Irc/Riot discussion: Jun 27-28 2018
 
 We should add :   Developer Certificate of Origin (DCO), https://developercertificate.org/ to the process and code
 
@@ -58,7 +60,7 @@ anyway, it seems we can do with other options which don't need to be there on ev
 there's very little room for a CLA in the Apache sense: there's no accepting org.
 
 hasorli
-The boot idea looks like a nice route.  I am not a fan of the paperwork process that some of the projects involve. If we can add some kind of digital signing prosess, with noe single point of failure for the storage of the signed documents. (by example git solves that..)
+The boot idea looks like a nice route.  I am not a fan of the paperwork process that some of the projects involve. If we can add some kind of digital signing process, with no single point of failure for the storage of the signed documents. (by example git solves that..)
 
 ehuelsmann
 yea. I like that too.
