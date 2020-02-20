@@ -4,6 +4,7 @@
 The intent is to extend the "Goods and Services" features with more e-commerce compatibility and still keep it simple to use. Cover more user cases 
 
 ## Current status, what do we have? (02-2020)
+> Work in progress, please feel free to fill in content 
 
 ## Proposals
 * unit of measurement for distance
