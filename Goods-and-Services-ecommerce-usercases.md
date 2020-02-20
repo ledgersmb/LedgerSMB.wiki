@@ -1,7 +1,5 @@
 > Work in progress, please feel free to join the effort 
 
-# Ecommerce compabillity  and cover more usercases
-
 ## Goals
 The intent is to extend the "Goods and Services" features with more e-commerce compatibility and still keep it simple to use. Cover more user cases 
 
