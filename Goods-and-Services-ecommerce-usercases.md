@@ -14,7 +14,8 @@ The intent is to extend the "Goods and Services" features with more e-commerce c
 * way to choose between metric and imperial and possibly switch between them using convertion
 * an option to completely hide dimensions and set them all to 0 :) 
     keep a complete integrity of the data set for normal product
-
+* products attributes that could lead to a different price (support for 1 part with 200 colours with different EAN numbers)
+  1 table for group attributes, and then another for the attribute them self and then work around these two 
 
 ## Irc/Riot discussion 
 Started at Irc / Riot medio february 2020 on https://vector.im/develop/#/room/#ledgersmb:matrix.org (slightly edited).
