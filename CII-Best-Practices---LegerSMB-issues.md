@@ -23,7 +23,7 @@ ledgersmb.org: Missing Headers
  https://securityheaders.com/?q=https%3A%2F%2Fledgersmb.org%2F
 
 # Implement Code scanning 
-# Javascript code can be done by : https://lgtm.com/projects/g/ledgersmb/LedgerSMB
+# Javascript scanning implemented (2020) : https://lgtm.com/projects/g/ledgersmb/LedgerSMB
 
 
 ##Irc/Riot discussion: Jun 27-28 2018
