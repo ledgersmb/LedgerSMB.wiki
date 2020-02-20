@@ -7,6 +7,8 @@ The intent is to extend the "Goods and Services" features with more e-commerce c
 > Work in progress, please feel free to fill in content 
 
 ## Proposals
+> Work in progress, please feel free to add your proposal
+ 
 * unit of measurement for distance
 * unit of measurement for content
 * width, height and length of products
