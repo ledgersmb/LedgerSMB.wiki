@@ -1,18 +1,20 @@
 > Work in progress, please feel free to join the effort 
 
+# Goods and Services   ecommerce compabillity   cover more usercases
+
 ## Goals
 The intent is to extend the "Goods and Services" features with more e-commerce compatibility and still keep it simple to use. Cover more user cases 
 
 ## Current status, what do we have? (02-2020)
 
 ## Proposals
-unit of measurement for distance
-unit of measurement for content
-width, height and length of products
- ( actual justification is that ecommerce need these measurement to make automatic rating request to ups, canada post, usps, and postal services )
-way to choose between metric and imperial and possibly switch between them using convertion
-an option to completely hide dimensions and set them all to 0 :) 
-   keep a complete integrity of the data set for normal product
+* unit of measurement for distance
+* unit of measurement for content
+* width, height and length of products
+  ( actual justification is that ecommerce need these measurement to make automatic rating request to ups, canada post, usps, and postal services )
+* way to choose between metric and imperial and possibly switch between them using convertion
+* an option to completely hide dimensions and set them all to 0 :) 
+    keep a complete integrity of the data set for normal product
 
 
 ## Irc/Riot discussion 
