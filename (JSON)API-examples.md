@@ -92,8 +92,9 @@ Applying the same reasoning that no external resource links are required for inv
 ```
 
 
-
 ## REST (JSONAPI)
+
+### REST (JSONAPI) [try 1]
 
 ```json
 {
@@ -127,3 +128,42 @@ Applying the same reasoning that no external resource links are required for inv
 The above definitions are off though: the `onhand` field shouldn't be part of the invoice. The field *is* part of the informational data provided to the user during the invoice-entry process, but the value is really associated with the part itself.
 
 A more natural design would therefore be that the part be relationship data of sorts, which would allow the JSONAPI server to return the related part data (and thus `on hand` data) with the request, instead of "in" the invoice data.
+
+
+### REST (JSONAPI) [try 2]
+
+```json
+{
+   "data": {
+      "type": "invoice",
+      "id": 9,
+      "relationships": {
+         "customer": { "data": { "id": 1200, "type": "customer" } },
+         "related-parts": [
+             { "data": { "id": 99, "type": "part" } },
+         ],
+      },
+      "attributes": {
+         "date": "...",
+         "description": "...",
+         "notes": "...",
+         "lines": [
+            { "invoice": { "part": { "id": 99, "price": 5.00 } },
+              "gl":      { "account": { "accno": "...", "description": "...",
+                           "id": 12 }, "amount": 23.2, "curr": "EUR",  } },
+           { "gl"  :     { "account": { "accno": "...", "description": "...",
+                           "id": 11 }, "amount": -23.2, "curr": "EUR",  } },
+         ],
+      },
+   "meta": {
+      "created": {
+        "date": "...",
+        "by": "...",
+      },
+      "approved": {  }
+   },
+   "included": [
+      { "data": { "type": "part", "id": 99, "onhand": 999 } },
+   ]
+}
+```
