@@ -1,6 +1,8 @@
 This page serves as a discussion board for the various API definitions we're considering and the pros and cons of each. The first discussion point is the GL transaction resource.
 
-# REST (non-JSONAPI)
+# GL Transaction resource
+
+## REST (non-JSONAPI)
 
 A GL transaction API, when modelled as a REST resource might look like (without HATEOAS):
 
@@ -21,7 +23,7 @@ A GL transaction API, when modelled as a REST resource might look like (without 
    "approved": {  }
 ```
 
-# REST (JSONAPI)
+## REST (JSONAPI)
 
 The same resource could look like:
 
