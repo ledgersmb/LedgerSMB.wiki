@@ -126,4 +126,4 @@ Applying the same reasoning that no external resource links are required for inv
 ```
 The above definitions are off though: the `onhand` field shouldn't be part of the invoice. The field *is* part of the informational data provided to the user during the invoice-entry process, but the value is really associated with the part itself.
 
-A more natural design would therefore be that the part be relationship data of sorts, which would allow the JSONAPI server to return the related part data (and thus `on hand` data) with the request.
+A more natural design would therefore be that the part be relationship data of sorts, which would allow the JSONAPI server to return the related part data (and thus `on hand` data) with the request, instead of "in" the invoice data.
