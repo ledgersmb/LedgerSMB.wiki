@@ -127,10 +127,16 @@ Applying the same reasoning that no external resource links are required for inv
 ```
 The above definitions are off though: the `onhand` field shouldn't be part of the invoice. The field *is* part of the informational data provided to the user during the invoice-entry process, but the value is really associated with the part itself.
 
-A more natural design would therefore be that the part be relationship data of sorts, which would allow the JSONAPI server to return the related part data (and thus `on hand` data) with the request, instead of "in" the invoice data.
+A more natural design would therefore be that the part be relationship data of sorts, which would allow the JSONAPI server to return the related part data (and thus `on hand` data) with the request, instead of "in" the invoice data. Complicating matter to do this, is that the JSONAPI doesn't define a way to reference resources other than on top-level fields; yet the 'part' data in the invoice isn't a top-level field.
 
 
 ### REST (JSONAPI) [try 2]
+
+The problem described above - the fact that the parts data isn't top-level data - can be solved by making each invoice line a separate sub-resource of the invoice, linking to those from the invoice, and linking to the parts from those.
+
+This solution feels wrong: an invoice *is* the collection of its lines. The collection of lines is the defining property of the invoice. To that extent, it seems wrong to define the lines as separate sub-resouces. (To that extent, the lines of an invoice are very much something different to an invoice than addresses to a customer -- the latter being something that I *can* see a sub-resource.)
+
+Below there is a "solution" to this problem: the server generates a *read-only* surrogate field `invoice-parts` which *does* contain the relationships with the parts used in the invoice. The existence of this relationship will allow the server to include parts data (and therefore `onhand` numbers).
 
 ```json
 {
