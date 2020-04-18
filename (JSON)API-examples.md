@@ -61,3 +61,32 @@ Note that this design similarly doesn't have links to other resources (HATEOAS).
 * the `account` object in each line contains unmodifiable data, except for the `id`
 * since the `account` object isn't a toplevel field, it's not an option to tranform it into a `relationship`, meaning it's not possible to link the to an external resource
 
+# Invoice resource
+
+Applying the same reasoning that no external resource links are required for invoices, the resource might look like the ones below
+
+## REST (non-JSONAPI)
+
+```json
+{
+   "id": 9,
+   "customer": {
+      "id": 1200,
+      "name": "ABC",
+   },
+   "date": "...",
+   "description": "...",
+   "notes": "...",
+   "lines": [
+      { "invoice": { "part": { "id": 99, "onhand": 999 },
+        "gl":      { { "account": { "accno": "...", "description": "...",
+                     "id": 12 }, "amount": 23.2, "curr": "EUR",  } },
+      { "gl":      { { "account": { "accno": "...", "description": "...",
+                     "id": 11 }, "amount": -23.2, "curr": "EUR",  } },
+   ],
+   "created": {
+     "date": "...",
+     "by": "...",
+   },
+   "approved": {  }
+```
