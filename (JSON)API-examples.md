@@ -6,16 +6,16 @@ A GL transaction API, when modelled as a REST resource might look like:
 
 ```json
 {
-   "date": '...',
-   "description": '...',
-   "notes": '...',
+   "date": "...",
+   "description": "...",
+   "notes": "...",
    "lines": [
-      { "account": { "accno": '...', "description": '...', "id": 12 }, "amount": 23.2, "curr": 'EUR', ... },
-      { "account": { "accno": '...', "description": '...', id: 11 }, "amount": -23.2, "curr": 'EUR', ... },
+      { "account": { "accno": "...", "description": "...", "id": 12 }, "amount": 23.2, "curr": "EUR", ... },
+      { "account": { "accno": "...", "description": "...", id: 11 }, "amount": -23.2, "curr": "EUR", ... },
    ],
    "created": {
-     "date": '...',
-     "by": '...',
+     "date": "...",
+     "by": "...",
    },
    "approved": { ... }
 ```
