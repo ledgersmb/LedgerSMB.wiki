@@ -53,5 +53,5 @@ Note that this design similarly doesn't have links to other resources (HATEOAS).
 
 * JSONAPI only defines how to change 'toplevel' `attributes` and `relationships`, meaning that `lines` will need to be edited as a whole;
 * the `account` object in each line contains unmodifiable data, except for the `id`
-
+* since the `account` object isn't a toplevel field, it's not an option to tranform it into a `relationship`, meaning it's not possible to link the to an external resource
 
