@@ -49,3 +49,9 @@ The same resource could look like:
    }
 }
 ```
+Note that this design similarly doesn't have links to other resources (HATEOAS). There are a few other things to note about it:
+
+* JSONAPI only defines how to change 'toplevel' `attributes` and `relationships`, meaning that `lines` will need to be edited as a whole;
+* the `account` object in each line contains unmodifiable data, except for the `id`
+
+
