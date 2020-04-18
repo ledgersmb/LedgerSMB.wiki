@@ -79,10 +79,10 @@ Applying the same reasoning that no external resource links are required for inv
    "notes": "...",
    "lines": [
       { "invoice": { "part": { "id": 99, "onhand": 999 },
-        "gl":      { { "account": { "accno": "...", "description": "...",
-                     "id": 12 }, "amount": 23.2, "curr": "EUR",  } },
-      { "gl":      { { "account": { "accno": "...", "description": "...",
-                     "id": 11 }, "amount": -23.2, "curr": "EUR",  } },
+        "gl":      { "account": { "accno": "...", "description": "...",
+                     "id": 12 }, "amount": 23.2, "curr": "EUR",  },
+      { "gl":      { "account": { "accno": "...", "description": "...",
+                     "id": 11 }, "amount": -23.2, "curr": "EUR",  },
    ],
    "created": {
      "date": "...",
