@@ -78,7 +78,7 @@ Applying the same reasoning that no external resource links are required for inv
    "description": "...",
    "notes": "...",
    "lines": [
-      { "invoice": { "part": { "id": 99, "onhand": 999 } },
+      { "invoice": { "part": { "id": 99, "onhand": 999, "price": 5.00 } },
         "gl":      { "account": { "accno": "...", "description": "...",
                      "id": 12 }, "amount": 23.2, "curr": "EUR",  } },
       { "gl":      { "account": { "accno": "...", "description": "...",
@@ -109,7 +109,7 @@ Applying the same reasoning that no external resource links are required for inv
          "description": "...",
          "notes": "...",
          "lines": [
-            { "invoice": { "part": { "id": 99, "onhand": 999 } },
+            { "invoice": { "part": { "id": 99, "onhand": 999, "price": 5.00 } },
               "gl":      { "account": { "accno": "...", "description": "...",
                            "id": 12 }, "amount": 23.2, "curr": "EUR",  } },
            { "gl"  :     { "account": { "accno": "...", "description": "...",
@@ -139,7 +139,7 @@ A more natural design would therefore be that the part be relationship data of s
       "id": 9,
       "relationships": {
          "customer": { "data": { "id": 1200, "type": "customer" } },
-         "related-parts": [
+         "invoice-parts": [
              { "data": { "id": 99, "type": "part" } },
          ],
       },
