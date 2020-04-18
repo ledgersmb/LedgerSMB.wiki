@@ -78,11 +78,11 @@ Applying the same reasoning that no external resource links are required for inv
    "description": "...",
    "notes": "...",
    "lines": [
-      { "invoice": { "part": { "id": 99, "onhand": 999 },
+      { "invoice": { "part": { "id": 99, "onhand": 999 } },
         "gl":      { "account": { "accno": "...", "description": "...",
-                     "id": 12 }, "amount": 23.2, "curr": "EUR",  },
+                     "id": 12 }, "amount": 23.2, "curr": "EUR",  } },
       { "gl":      { "account": { "accno": "...", "description": "...",
-                     "id": 11 }, "amount": -23.2, "curr": "EUR",  },
+                     "id": 11 }, "amount": -23.2, "curr": "EUR",  } },
    ],
    "created": {
      "date": "...",
@@ -90,3 +90,40 @@ Applying the same reasoning that no external resource links are required for inv
    },
    "approved": {  }
 ```
+
+
+
+## REST (JSONAPI)
+
+```json
+{
+   "data": {
+      "type": "invoice",
+      "id": 9,
+      "relationships": {
+         "customer": { "data": { "id": 1200, "type": "customer" } }
+      },
+      "attributes": {
+         "date": "...",
+         "description": "...",
+         "notes": "...",
+         "lines": [
+            { "invoice": { "part": { "id": 99, "onhand": 999 } },
+              "gl":      { "account": { "accno": "...", "description": "...",
+                           "id": 12 }, "amount": 23.2, "curr": "EUR",  } },
+           { "gl"  :     { "account": { "accno": "...", "description": "...",
+                           "id": 11 }, "amount": -23.2, "curr": "EUR",  } },
+         ],
+      },
+   "meta": {
+      "created": {
+        "date": "...",
+        "by": "...",
+      },
+      "approved": {  }
+   }
+}
+```
+The above definitions are off though: the `onhand` field shouldn't be part of the invoice. The field *is* part of the informational data provided to the user during the invoice-entry process, but the value is really associated with the part itself.
+
+A more natural design would therefore be that the part be relationship data of sorts, which would allow the JSONAPI server to return the related part data (and thus `on hand` data) with the request.
