@@ -6,9 +6,6 @@ When working toward a non-patch release, it's practical to use an issue to track
 
 # During Beta
 
-* [ ] Copy/Update documentation
-  * [ ] Docker README listing available tags (on all branches!)
-  * [ ] [Preparing LedgerSMB XXX for first use](https://ledgersmb.org/content/preparing-ledgersmb-17-first-use)
 
 
 # Post-Beta
@@ -21,7 +18,6 @@ When working toward a non-patch release, it's practical to use an issue to track
 * [ ] Update the version number of the 'master' branch:
   * [ ] In setup.pm, add support to create databases of the version that 'master' becomes
   * [ ] In LedgerSMB.pm, increase the $VERSION variable
-  * [ ] In LedgerSMB::Form, increase the $VERSION variable
   * [ ] In bin/ledgersmb-server.psgi, adjust the version-check regex
   * [ ] In locale/LedgerSMB.pot, adjust the Project-Id
   * [ ] In t/data/Is_LSMB_running.html, increase the version text
@@ -40,12 +36,15 @@ When working toward a non-patch release, it's practical to use an issue to track
 * [ ] Fix blocking findings
 * [ ] Update README.md
 * [ ] Update Docker image README.md
+  * [ ] Docker README listing available tags (on all branches!)
 * [ ] Update the [system requirements listing](https://ledgersmb.org/content/system-requirements)
 * [ ] Update [list of supported Perl versions](https://ledgersmb.org/faq/which-versions-perl-does-ledgersmb-support)
 * [ ] Update [list of supported PostgreSQL versions](https://ledgersmb.org/faq/installation/what-versions-postgresql-does-ledgersmb-support)
 * [ ] Add a taxonomy term to the `Release` taxonomy for the current and upcoming releases
-* [ ] Create installation documentation on ledgersmb.org
-* [ ] Create upgrade documentation on ledgersmb.org
+* [ ] Copy/Update documentation
+  * [ ] [Preparing LedgerSMB XXX for first use](https://ledgersmb.org/content/preparing-ledgersmb-17-first-use)
+  * [ ] Create installation documentation on ledgersmb.org
+  * [ ] Create upgrade documentation on ledgersmb.org
 * [ ] Create [release notes](https://ledgersmb.org/content/16-release-notes) on ledgersmb.org
 
 # Just before release
