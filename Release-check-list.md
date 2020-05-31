@@ -4,6 +4,11 @@
 
 When working toward a non-patch release, it's practical to use an issue to track the progress of the release. Copying the following check list as an initial proposal helps structure the process. A good time to start with this check list is after branching the stable branch off of `master` as that marks the last phase of stabilization.
 
+# During Beta
+
+* [ ] Copy/Update documentation
+  * [ ] Docker README listing available tags (on all branches!)
+  * [ ] [Preparing LedgerSMB XXX for first use](https://ledgersmb.org/content/preparing-ledgersmb-17-first-use)
 
 
 # Post-Beta
