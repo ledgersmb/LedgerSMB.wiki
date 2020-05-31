@@ -16,6 +16,7 @@ When working toward a non-patch release, it's practical to use an issue to track
   * [ ] Make sure that the auto-update URL is set
 * [ ] Update the .tx/config section name `[ledgersmb.LedgerSMB]` -> `[ledgersmb.LedgerSMB-XX]`
 * [ ] Update the version number of the 'master' branch:
+  * [ ] sql/Pg-database.sql
   * [ ] In setup.pm, add support to create databases of the version that 'master' becomes
   * [ ] In LedgerSMB.pm, increase the $VERSION variable
   * [ ] In bin/ledgersmb-server.psgi, adjust the version-check regex
