@@ -14,7 +14,9 @@ When working toward a non-patch release, it's practical to use an issue to track
 # Post-Beta
 
 * [ ] Create stabilization branch
-* [ ] Create a new transifex resource for branch translation, making sure that `slug` and `name` both contain LedgerSMB-XX
+* [ ] Create a new transifex resource for branch translation
+  * [ ] Make sure that `slug` and `name` both contain LedgerSMB-XX
+  * [ ] Make sure that the auto-update URL is set
 * [ ] Update the .tx/config section name
 * [ ] Update the version number of the 'master' branch:
   * [ ] In setup.pm, add support to create databases of the version that 'master' becomes
