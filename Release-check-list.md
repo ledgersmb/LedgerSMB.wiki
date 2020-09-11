@@ -20,6 +20,8 @@ When working toward a non-patch release, it's practical to use an issue to track
   * [ ] In locale/LedgerSMB.pot, adjust the Project-Id
   * [ ] In t/data/Is_LSMB_running.html, increase the version text
   * [ ] Update the supported items page: https://ledgersmb.org/faq/which-versions-do-you-support
+  * [ ] Update README.md reference to `docker-compose` file
+  * [ ] Update ledgersmb.conf example files in doc/conf/ with new version in cookie name
 
 # General preparation
 
