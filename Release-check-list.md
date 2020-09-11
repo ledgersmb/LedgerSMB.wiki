@@ -22,6 +22,7 @@ When working toward a non-patch release, it's practical to use an issue to track
   * [ ] Update the supported items page: https://ledgersmb.org/faq/which-versions-do-you-support
   * [ ] Update README.md reference to `docker-compose` file
   * [ ] Update ledgersmb.conf example files in doc/conf/ with new version in cookie name
+  * [ ] Update README.md reference to 'prepare for first use'
 
 # General preparation
 
