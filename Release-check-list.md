@@ -47,6 +47,8 @@ When working toward a non-patch release, it's practical to use an issue to track
   * [ ] [Preparing LedgerSMB XXX for first use](https://ledgersmb.org/content/preparing-ledgersmb-17-first-use)
   * [ ] Create [installation documentation](https://ledgersmb.org/content/installing-ledgersmb-17) on ledgersmb.org
   * [ ] Create [upgrade documentation](https://ledgersmb.org/content/upgrade-ledgersmb-17-16-or-15) on ledgersmb.org
+  * [ ] https://ledgersmb.org/content/documentation
+  * [ ] https://ledgersmb.org/content/using-docker-develop-ledgersmb
 * [ ] Create [release notes](https://ledgersmb.org/content/16-release-notes) on ledgersmb.org
 
 # Just before release
