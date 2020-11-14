@@ -31,7 +31,7 @@ Questions to be answered to design a good UI in line with `docker`/`git`:
 * `git clone <repo-url>` feels really intuitive; `psql -h localhost -p 2244 -U postgres -d my_company_database` feels cumbersome; do we want the pattern for `ledgersmb-admin` to be  
   `ledgersmb-admin setup postgres@remotehost:2244/my_company_database my/setup.xml` to address the database?
   * if we do, do we want to support setting a default database in the configuration files? How should the default be selected?
-  * how do we combine the explicit components from the URL above with the defaults from the configuration file? (Do we parse the URL ourselves, even though libpq can do it for us?)
+  * how do we combine the explicit components from the URI above with the defaults from the configuration file? (Do we parse the URI ourselves, even though libpq can do it for us?)
 
 
 ## Configuration
@@ -43,5 +43,6 @@ The tool resolves configuration (e.g. which postgresql server to connect to) in 
   * ~/.ledgersmb-admin.yaml
   * /usr/local/etc/ledgersmb-admin.yaml
   * /etc/ledgersmb-admin.yaml
-* Environment variables
+* Environment variables (`PG*`)
 
+There is full support for `libpq`'s configuration files `./.pg_pass`, `~/.pg_pass`, `~/.pg_service.conf` and `$PGSYSCONFDIR/pg_service.conf`.
