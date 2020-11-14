@@ -40,6 +40,7 @@ The tool resolves configuration (e.g. which postgresql server to connect to) in 
 
 * Command line
 * Configuration file
+  * ./.ledgersmb-admin.yaml
   * ~/.ledgersmb-admin.yaml
   * /usr/local/etc/ledgersmb-admin.yaml
   * /etc/ledgersmb-admin.yaml
