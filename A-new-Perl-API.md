@@ -97,5 +97,5 @@ The alternative is an API with a single entry point. This entry point is created
         -> shipments()
      -> purchases()
         -> (same)
-
+...
 ```
