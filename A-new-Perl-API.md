@@ -22,9 +22,9 @@ The goal of the new Perl API is to be able to refactor the Perl code away from i
 
 ### Problematic patterns
 
-The most problematic pattern is the pattern used by LedgerSMB::PGObject, because of the fact that it underlies a lot of classes and it affects all code instantiating any of these classes.
+1. The most problematic pattern is the pattern used by LedgerSMB::PGObject, because of the fact that it underlies a lot of classes and it affects all code instantiating any of these classes.
 
-The formatting/parsing pattern of LedgerSMB::PGDate and LedgerSMB::PGNumber looks like a major problem at first, but the grep statement output below indicates that the impact of a replacement should be manageable as all the occurrences in `Scripts/` and `old/` should have access to the request object (providing a means to pass a parser/formatter):
+2. The formatting/parsing pattern of LedgerSMB::PGDate and LedgerSMB::PGNumber looks like a major problem at first, but the grep statement output below indicates that the impact of a replacement should be manageable as all the occurrences in `Scripts/` and `old/` should have access to the request object (providing a means to pass a parser/formatter):
 
 ```plain
 $ grep -Rc to_output lib old | grep -v ':0'
@@ -72,3 +72,18 @@ old/lib/LedgerSMB/AA.pm:1
 ```
 
 # Proposed alternative
+
+The alternative is an API with a single entry point. This entry point is created with a pre-connected database and (run-context configuration; i.e. Sysconfig). This entry point propagates the database connection and configuration to objects that need it. This entry point provides access to all parts of the application through methods returning encapsulation of parts of the application (note that this does not need to coincide with class definitions):
+
+```plain
+  <main entry>
+     -> me()            # connected user
+     -> configuration() # company global configuration
+        -> COANodes()
+        -> GIFIs()
+        -> sics()
+        -> settings()
+     -> goods()         # goods & services
+     -> timecards()     # time cards
+     -> 
+```
