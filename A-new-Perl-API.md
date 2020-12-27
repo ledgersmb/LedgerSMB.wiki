@@ -78,12 +78,24 @@ The alternative is an API with a single entry point. This entry point is created
 ```plain
   <main entry>
      -> me()            # connected user
+        -> prefs()
      -> configuration() # company global configuration
+        -> users()
         -> COANodes()
         -> GIFIs()
         -> sics()
+        -> warehouses()
         -> settings()
-     -> goods()         # goods & services
+     -> contacts()      # involved parties
+     -> goods()         # goods & services (including inventory?)
      -> timecards()     # time cards
-     -> 
+     -> sales()
+        -> customers()  # ECAs!
+        -> quotes()
+        -> orders()
+        -> transactions()
+        -> shipments()
+     -> purchases()
+        -> (same)
+
 ```
