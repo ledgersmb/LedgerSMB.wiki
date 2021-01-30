@@ -24,11 +24,16 @@
   "items": [
     {
       "item": 1,
-      "number": "MH-1-H",
-      "description": "Description of part",
+      "part": [
+         "number": "MH-1-H",
+         "description": "Description of part",
+         "unit": "hour",
+         "price": 145.5
+       ],
+      "description": "overruled description (not in the resource unless set--while the resource is in SAVED state; filled when POSTED)",
+      "price": "overruled price (not in the resource unless explicitly set--while the resource is in SAVED state; filled when POSTED)",
+      "unit": "overruled unit (not in the resource unless explicitly set--while the resource is in SAVED state; filled when POSTED)",
       "qty": 1.5,
-      "unit": "hour",
-      "price": 145.5,
       "discount": "10",
       "discount_type": "%",
       "taxform": 0,
@@ -38,7 +43,7 @@
       "group": null
     },
     {
-      "item": 1,
+      "item": 2,
       "number": "BB-1-H",
       "description": "Taxable item",
       "qty": 1,
