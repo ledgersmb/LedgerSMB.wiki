@@ -16,7 +16,7 @@
   "customername": "override name from custno",
   "ar_account": "22",
   "currency": "USD",
-  "exchangerate": 1.1208, // only when "currency" not equal to the functional currency
+  "exchangerate": 1.1208, /* only when "currency" not equal to the functional currency */
   "customerdescription": "",
   "shippingpoint": "",
   "shipvia": "",
