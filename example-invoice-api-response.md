@@ -44,8 +44,10 @@
     },
     {
       "item": 2,
-      "number": "BB-1-H",
-      "description": "Taxable item",
+      "part": {
+        "number": "BB-1-H",
+        "description": "Taxable item",
+      },
       "qty": 1,
       "unit": "month",
       "price": 15
