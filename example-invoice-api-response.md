@@ -1,5 +1,7 @@
 # 
 
+`exchangerate` defaults to 1.00; not included when it is (i.e. when the currency is equal to the functional currency)
+
 ```json
 {
   "type": "invoice",
@@ -16,7 +18,7 @@
   "customername": "override name from custno",
   "ar_account": "22",
   "currency": "USD",
-  "exchangerate": 1.1208, /* only when "currency" not equal to the functional currency */
+  "exchangerate": 1.1208,
   "customerdescription": "",
   "shippingpoint": "",
   "shipvia": "",
