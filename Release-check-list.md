@@ -24,6 +24,7 @@ When working toward a non-patch release, it's practical to use an issue to track
   * [ ] Create a new docker-compose branch
   * [ ] Update ledgersmb.conf example files in doc/conf/ with new version in cookie name
   * [ ] Update README.md reference to 'prepare for first use'
+  * [ ] Update the cookie's version number in Sysconfig.pm
 
 # General preparation
 
