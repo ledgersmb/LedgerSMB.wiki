@@ -25,7 +25,7 @@ When working toward a non-patch release, it's practical to use an issue to track
   * [ ] Update ledgersmb.conf example files in doc/conf/ with new version in cookie name
   * [ ] Update README.md reference to 'prepare for first use'
   * [ ] Update the cookie's version number in Sysconfig.pm
-
+  * [ ] Update the cookie's version number in the default config files `doc/conf/ledgersmb.conf.*`
 # General preparation
 
 * [ ] Create the .0 release milestone
