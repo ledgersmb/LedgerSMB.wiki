@@ -59,7 +59,9 @@ When working toward a non-patch release, it's practical to use an issue to track
 * [ ] Review installation instructions on ledgersmb.org
   * [ ] Including https://ledgersmb.org/content/installing-ledgersmb
 * [ ] Review README.md
-* [ ] Update the release date of the minor series in Changelog
+* [ ] Add/update the release date
+  * [ ] Update the release date of the minor series in Changelog
+  * [ ] On the supported items page: https://ledgersmb.org/faq/which-versions-do-you-support
 
 # Last step:
 
