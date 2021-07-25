@@ -23,7 +23,6 @@ When working toward a non-patch release, it's practical to use an issue to track
   * [ ] Update README.md reference to `docker-compose` file (both on the branch and on master)
   * [ ] Create a new docker-compose branch
   * [ ] Update ledgersmb.conf example files in doc/conf/ with new version in cookie name
-  * [ ] Update README.md reference to 'prepare for first use'
   * [ ] Update the cookie's version number in Sysconfig.pm
   * [ ] Update the cookie's version number in the default config files `doc/conf/ledgersmb.conf.*`
 
@@ -75,6 +74,8 @@ When working toward a non-patch release, it's practical to use an issue to track
 
 # Post release steps:
 
+* [ ] Update the version number of the 'master' branch:
+  * [ ] Update README.md reference to 'prepare for first use'
 * [ ] Update the screenshots
   * [ ] ledgersmb.org
 
