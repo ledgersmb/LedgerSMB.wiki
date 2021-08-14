@@ -14,6 +14,7 @@ When working toward a non-patch release, it's practical to use an issue to track
 * [ ] Update the .tx/config section name `[ledgersmb.LedgerSMB]` -> `[ledgersmb.LedgerSMB-XX]`
 * [ ] Update the version number of the 'master' branch:
   * [ ] sql/Pg-database.sql
+  * [ ] package.json
   * [ ] In setup.pm, add support to create databases of the version that 'master' becomes
   * [ ] In LedgerSMB.pm, increase the $VERSION variable
   * [ ] In bin/ledgersmb-server.psgi, adjust the version-check regex
@@ -25,6 +26,7 @@ When working toward a non-patch release, it's practical to use an issue to track
   * [ ] Update ledgersmb.conf example files in doc/conf/ with new version in cookie name
   * [ ] Update the cookie's version number in Sysconfig.pm
   * [ ] Update the cookie's version number in the default config files `doc/conf/ledgersmb.conf.*`
+  * [ ] Add the new version to renovate.json baseBranches
 
 # General preparation
 
