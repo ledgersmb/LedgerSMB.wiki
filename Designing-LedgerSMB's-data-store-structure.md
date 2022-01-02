@@ -6,7 +6,7 @@ the structure of the (Vue) client application and how it should
 divide its data across data stores.
 
 By extension, if the structure works well for the client, it should
-be investigated of a similar structure works equally well for the
+be investigated if a similar structure works equally well for the
 server -- keeping client and server structure in line (where possible)
 will increase maintainability of the overall code base.
 
@@ -95,9 +95,9 @@ modules.
 
 In this stack, data will be allocated to the first highest module which directly
 uses the data. E.g. "vendor" will be allocated to "AP" while "GL Account" will be
-allocated to "GL" (and used by both "AR" and "AP").
+allocated to "GL" (and used by both "AR" and "AP"). 
 
-In case multiple modules similar concepts (e.g. "AR" and "AP" having "customer"
+In case multiple modules use similar concepts (e.g. "AR" and "AP" having "customer"
 and "vendor"), common functionality will be abstracted and allocated to a module
 that's commonly depended upon. If no common module exists, one may be created.
 E.g. "AR" and "AP" share "GL", but abstracting the "actor" into "GL" makes no
@@ -110,6 +110,6 @@ created as a global concept underlying *all* parts of the application, or, an
 artificial module specifically for managing the "actor" concept, can be created. 
 
 
-
+## References
 
 [1] DMBOK: Data Management Body Of Knowledge
