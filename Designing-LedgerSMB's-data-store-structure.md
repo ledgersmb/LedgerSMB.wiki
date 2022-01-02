@@ -89,9 +89,14 @@ which is adopted by the GL module and presented as part of its own
 
 ## Allocation of data to stores
 
+Transactional data will be allocated to the store of the module that serves
+its business process: "payroll payments" go to "HR / Payroll". Master data
+(employees, payroll taxes) go to "HR / Payroll" as well.
+
 For the purpose of allocation of data to stores, "modules" will be considered
 a stack of layers, all building on the global functionalities and zero or more
-modules.
+modules. In case of "HR", for the purpose of "Payroll", it builds on "GL" for
+accounting of wage disbursement.
 
 In this stack, data will be allocated to the first highest module which directly
 uses the data. E.g. "vendor" will be allocated to "AP" while "GL Account" will be
@@ -108,6 +113,8 @@ employee. There is no (other) shared functionality between "HR" and "AA" than
 "actor". From here, there are two possible solutions: the "actor" concept is
 created as a global concept underlying *all* parts of the application, or, an
 artificial module specifically for managing the "actor" concept, can be created. 
+
+
 
 
 ## References
