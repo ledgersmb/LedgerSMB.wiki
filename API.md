@@ -2,6 +2,17 @@
 
 The endpoints are described in OpenAPI 3.0 stored in YAML files. The choice for OpenAPI 3.0 is determined by the fact that we use [`JSONSchema::Validator`](https://metacpan.org/pod/JSONSchema::Validator) which currently does not provide OAS 3.1 support (yet). The library which *does* support OAS3.1 support ([`JSON::Schema::Modern`](https://metacpan.org/pod/JSON::Schema::Modern)), imports Mojolicious, which is a full web framework that we currently don't depend on.
 
+# Topics to be worked on
+
+- [ ] Factor commonality into shared description
+- [ ] Definition of response codes
+- [ ] Factor out boiler plate from all APIs
+- [ ] Generate documentation using OpenAPI 3.0 input files
+- [ ] Definition of the use of filter criteria
+- [ ] Definition of the interaction of resources with workflows
+- [ ] 
+
+
 # Input
 
 ## Media types
@@ -23,7 +34,7 @@ Each of these phases can generate one or more errors. Per phase, the server will
 
 ## Media types
 
-...
+
 
 # Idempotency (or duplicate request prevention)
 
