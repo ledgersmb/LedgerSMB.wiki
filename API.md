@@ -29,7 +29,9 @@ The API implements the list of available next actions - similar to how it's done
    "id": 1,
 }
 ```
-The above resource indicates to the UI that the available next actions on the resource are "delete" and "modify". 
+The above resource indicates to the UI that the available next actions on the resource are "delete" and "modify". The intent is for the client to know how to use these links from the links section and follow them appropriately. That is: a UI client knows how to present these actions to the user.
+
+By providing these `_links`, the client doesn't need to know about authorizations extended to the user: the server knows about those and only sends those `links` which are available to the user in the context of the current request. The client only renders the links it has been handed. Since the client only knows about *types* of links and not about the links itself, there is great flexibility to the server to send links that the client doesn't have prior knowledge about: as long as the `rel` *types* are known to the client, it can render the actions as available actions to the user.
 
 The idea here is to keep the number of possible `rel` types low in order to keep complexity on the client low. Much more elaborate examples for invoices are included [below](#invoice-examples-for-links-sections) which show the concept of using a single `rel` type for a series of actions that can be performed based on the current resource.
 
