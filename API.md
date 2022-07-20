@@ -138,9 +138,9 @@ Creation requests are a different matter: since there is no resource yet, there'
       { "rel": "action", "href": "/invoices/3/transitions", "method": "POST", "action": "copy", title: "Copy to New" },
       { "rel": "action", "href": "/invoices/3/transitions", "method": "POST", "action": "to-sales-order", title: "Sales Order" },
       { "rel": "action", "href": "/invoices/3/transitions", "method": "POST", "action": "to-purchase-order", title: "Purchase Order" },
-      { "rel": "download", "href": "/invoices/3?format=PDF", "method": "GET", title: "PDF" },
-      { "rel": "download", "href": "/invoices/3?format=CSV", "method": "GET", title: "CSV" },
-      { "rel": "download", "href": "/invoices/3", "method": "GET", "content-type": "text/html", title: "HTML" },
+      { "rel": "download", "href": "/invoices/3?format=PDF", "method": "GET", "title": "PDF" },
+      { "rel": "download", "href": "/invoices/3?format=CSV", "method": "GET", "title": "CSV" },
+      { "rel": "download", "href": "/invoices/3", "method": "GET", "content-type": "text/html", "title": "HTML" },
    ],
    {
       "id": 3,
