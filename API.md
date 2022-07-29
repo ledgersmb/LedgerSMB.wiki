@@ -14,7 +14,7 @@ The endpoints are described in OpenAPI 3.0 stored in YAML files. The choice for 
 
 # Relationship between the UI and the API
 
-In REST, there's the concept of *HATEOAS*: the idea that the client knows how to *navigate* the content sent by the server *without* encoding business logic into the client. For the scope of LedgerSMB, "full HATEOAS" as described in ... is over-engineering for LedgerSMB. The goal that HATEOAS intend to achieve is a goal for the design of our API as well: separating the UI from the underlying business process, using the API not only to convey state of that process, but also to convey available next steps in it.
+In REST, there's the concept of *HATEOAS*: the idea that the client knows how to *navigate* the content sent by the server *without* encoding business logic into the client. For the scope of LedgerSMB, "full HATEOAS" as described in ... is over-engineering for LedgerSMB. The goal that HATEOAS intend to achieve is a goal for the design of our API as well: separating the UI from the underlying business process, using the API not only to convey state of that process, but also to convey available next steps in that process.
 
 The API implements the list of available next actions - similar to how it's done with many APIs implementing HATEOAS - by sending a `_links` section in our resources, e.g. for a warehouse:
 
