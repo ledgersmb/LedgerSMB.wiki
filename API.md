@@ -7,7 +7,7 @@ The endpoints are described in OpenAPI 3.0 stored in YAML files. The choice for 
 - [ ] Factor commonality into shared description
 - [ ] Definition of response codes
 - [x] Factor out boiler plate from all APIs
-- [ ] Generate documentation using OpenAPI 3.0 input files
+- [x] Generate documentation using OpenAPI 3.0 input files
 - [ ] Definition of the use of filter criteria
 - [ ] Definition of the interaction of resources with workflows
 - [ ] 
@@ -133,11 +133,11 @@ Creation requests are a different matter: since there is no resource yet, there'
       { "rel": "self", "href": "/invoices/3" },
       { "rel": "delete", "href": "/invoices/3", "method": "DELETE" },
       { "rel": "modify", "href": "/invoices/3", "method": "PUT" },
-      { "rel": "action", "href": "/invoices/3/transitions", "method": "POST", "action": "void", title: "Void" },
-      { "rel": "action", "href": "/invoices/3/transitions", "method": "POST", "action": "e-mail", title: "E-mail" },
-      { "rel": "action", "href": "/invoices/3/transitions", "method": "POST", "action": "copy", title: "Copy to New" },
-      { "rel": "action", "href": "/invoices/3/transitions", "method": "POST", "action": "to-sales-order", title: "Sales Order" },
-      { "rel": "action", "href": "/invoices/3/transitions", "method": "POST", "action": "to-purchase-order", title: "Purchase Order" },
+      { "rel": "action", "href": "/invoices/3/transitions", "method": "POST", "action": "void", "title": "Void" },
+      { "rel": "action", "href": "/invoices/3/transitions", "method": "POST", "action": "e-mail", "title": "E-mail" },
+      { "rel": "action", "href": "/invoices/3/transitions", "method": "POST", "action": "copy", "title": "Copy to New" },
+      { "rel": "action", "href": "/invoices/3/transitions", "method": "POST", "action": "to-sales-order", "title": "Sales Order" },
+      { "rel": "action", "href": "/invoices/3/transitions", "method": "POST", "action": "to-purchase-order", "title": "Purchase Order" },
       { "rel": "download", "href": "/invoices/3?format=PDF", "method": "GET", "title": "PDF" },
       { "rel": "download", "href": "/invoices/3?format=CSV", "method": "GET", "title": "CSV" },
       { "rel": "download", "href": "/invoices/3", "method": "GET", "content-type": "text/html", "title": "HTML" },
