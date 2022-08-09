@@ -1,8 +1,8 @@
 Thinking about #2321, I consider the following transaction types which could want to be reversed:
 
  * [ ] Invoices (AR and AP)
- * [ ] Transactions (AR and AP)
- * [ ] GL transactions
+ * [x] Transactions (AR and AP)
+ * [x] GL transactions
  * [x] Payments
 
 Reversals of payments are special, because payments aren't real transactions in the system at the time of writing. Payments have their system for reversals though and they do exact reversal of the transaction, which means we can consider them to be "addressed". Below are the considerations for reversals of each of these transaction types.
