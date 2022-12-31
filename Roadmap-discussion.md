@@ -22,3 +22,5 @@ Freelock:
 - Invoice API
 - Immutable posted transactions (representing what's in the database)
 
+aungzwin10:
+- Saved report selections
