@@ -17,3 +17,6 @@ CornerCase:
 * Smaller ones:
   - When choosing a contact on an AR/AP screen - have more details available (ie phone and address) in the selection screen - it sucks when you ahve 6 jphn smiths on file and you ahve to open their card files to figure out which one you should be invoicing to
   - Ability to preset the default tickboxes for search screens
+
+Freelock:
+- Invoice API
