@@ -8,6 +8,8 @@ To elaborate: currently all payments on an AR/AP transaction is posted as anothe
 - Many, Many more functionalities driven by Workflows (to increase flexibility and room for customization)
 
 CornerCase:
+* To be classified:
+  - looking for a centralised rounding function - simple way to show what Im wanting to fix is to spin up the copy of my data and look at open invocies (you will find a bucketload of them with $0.01 outstanding 
 * Bigger ones:
   - AR/AP some sort of indelible record - ie not recalculated when looking up a historical invoice - I believe this would then help with the voiding of invoices (exact invocie to reverse)
   - Would love to have overpayments at a point where they are trusted
