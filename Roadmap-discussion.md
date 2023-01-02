@@ -23,6 +23,12 @@ CornerCase:
 Freelock:
 - Invoice API
 - Immutable posted transactions (representing what's in the database)
+- Ability to post an invoice through the API (not just create a draft)
+- Ability to email an invoice, with some sort of template or body passed in as a parameter
+- Ability to receive against an invoice, by invoice number, into a cash -> receipts batch (this one might need some logic around creating batches -- for our credit card flow, this cuts off at 2:30pm local time each day, payments received after that time go into the batch for the next day)
+- Ability to search for customer ECAs by number, name, etc
+- Ability to retrieve all invoices, or open invoices, with balance remaining for a customer number (this might already be in the invoice API?)
+
 
 aungzwin10:
 - Saved report selections
