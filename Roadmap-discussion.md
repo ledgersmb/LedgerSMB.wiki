@@ -1,6 +1,7 @@
 # Items proposed for priority
 
 Erik:
+- Reconciliation flexibility (usability)
 - The contact screen to make it more intuitive
 - The database design around payments and AR/AP transactions  
 To elaborate: currently all payments on an AR/AP transaction is posted as another line added to the existing transaction. Combined with the desire to keep transactions balanced, this prevents us to close out voiding invoices directly against voided invoices; currently we require a zero-sum payment to do it, because that way, we have the payment account as a secondary (balancing) account in each AR(/AP) transaction. Ideally, each payment is registered as a separate transaction and the AR module tracks which transactions (payments) help to close out the original transaction.
