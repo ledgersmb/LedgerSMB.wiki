@@ -1,3 +1,5 @@
+Visualization of https://github.com/ledgersmb/LedgerSMB/blob/8d552700ab5fdcfdabea0f2ed0baf617df4da891/sql/modules/Reconciliation.sql#L354-L507
+
 ```mermaid
 flowchart TD
 start[Get check prefix from config] 
