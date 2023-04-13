@@ -12,6 +12,7 @@
   * Visibility of overpayment on paid invoices
   * Overpayments created
   * Overpayments invoices paid from overpayment
+  * Track (over)payment balance per customer
 
 Remark from @freelock: don't forget to include overpayments in the voucher (bulk) payment entry screen so they don't get overlooked.
 
