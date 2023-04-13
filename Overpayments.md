@@ -5,10 +5,14 @@
 * Use 1 overpayment to (partially) pay N invoices
 * Use N overpayments to (partially) pay 1 invoice
 * Use N overpayments to (partially) pay M invoices
+* Use of overpayments during invoice entry
 * Reverse payment-from-overpayment
 * Overpayment refunds
 * Reports
+  * Visibility of overpayment on paid invoices
   * Overpayments created
   * Overpayments invoices paid from overpayment
+
+Remark from @freelock: don't forget to include overpayments in the voucher (bulk) payment entry screen so they don't get overlooked.
 
 # 
