@@ -16,4 +16,10 @@
 
 Remark from @freelock: don't forget to include overpayments in the voucher (bulk) payment entry screen so they don't get overlooked.
 
-# 
+# Application impact
+
+* Test/implement overpayment receipt/payment (individual overpayment creation implemented as part of single payment screen)
+* Test/Implement overpayment reversal (payment (including overpayment) reversal implemented through vouchers)
+* Overpayment screen, based on the following services:
+  * gl accounts, filtered by "overpayment account"
+  * 
