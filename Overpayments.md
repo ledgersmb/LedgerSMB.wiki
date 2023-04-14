@@ -22,4 +22,6 @@ Remark from @freelock: don't forget to include overpayments in the voucher (bulk
 * Test/Implement overpayment reversal (payment (including overpayment) reversal implemented through vouchers)
 * Overpayment screen, based on the following services:
   * gl accounts, filtered by "overpayment account"
-  * 
+  * overpayments, summarized by customer
+  * individual overpayments
+* 
