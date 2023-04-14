@@ -23,5 +23,13 @@ Remark from @freelock: don't forget to include overpayments in the voucher (bulk
 * Overpayment screen, based on the following services:
   * gl accounts, filtered by "overpayment account"
   * overpayments, summarized by customer
-  * individual overpayments
+  * individual overpayments, detailing creation and use (reversal / refund / invoice payment)
+  * invoices, filtered by "unpaid" / "open" (and not on hold???)
+* Test/implement reversal of payment from overpayment (thus increasing the overpayment balance)
+* Overpayment refund screen, based on the following services:
+  * gl accounts, filtered by "overpayment account"
+  * gl accounts, filtered by "cash account" (petty cash or bank/checking account)
+  * overpayments, summarized by customer
+  * individual overpayments, remaining balance
+  * ??? ability to generate/receive a check from the refund
 * 
