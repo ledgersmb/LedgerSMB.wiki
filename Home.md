@@ -6,7 +6,6 @@ Currently, we have these topics of on-going discussion:
 
 * [Web API design and structure](API)
 * [Database mapped objects API](PGObject-(database-mapped)-classes-API)
-* [Proposed Admin DB](Proposed-Admin-DB)
 * [CII Best Practices, the road to Gold](CII-Best-Practices---LegerSMB-issues)
 
 
