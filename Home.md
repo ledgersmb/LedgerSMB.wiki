@@ -8,7 +8,6 @@ Currently, we have these topics of on-going discussion:
 * [Database mapped objects API](PGObject-(database-mapped)-classes-API)
 * [eProcurement processes](eProcurement-processes)
 * [Proposed Admin DB](Proposed-Admin-DB)
-* [Goods and Services, ecommerce compabillity, cover more usercases](Goods-and-Services-ecommerce-usercases)
 * [CII Best Practices, the road to Gold](CII-Best-Practices---LegerSMB-issues)
 
 
