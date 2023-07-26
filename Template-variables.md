@@ -1,4 +1,5 @@
 These variables were extracted 2020-06-30 from the then-master-branch.
+Added shipping variables based on work on 2023-07-26.
 
 
 # Product receipt (instead of purchase invoice??)
@@ -28,6 +29,29 @@ These variables were extracted 2020-06-30 from the then-master-branch.
    * remark
    * startdate
    * enddate
+ * (billing data)
+   * name
+   * address1
+   * address2
+   * city
+   * state
+   * zipcode
+   * country
+   * contact
+   * phone
+   * email
+ * (shipping data)
+   * shipto (true/false; indicates billing=shipping (false) or separate ones (true))
+   * shiptoname
+   * shiptoaddress1
+   * shiptoaddress2
+   * shiptocity
+   * shiptostate
+   * shiptozipcode
+   * shiptocountry
+   * shiptocontact
+   * shiptophone
+   * shiptoemail
  * (arrays; elements belong to consecutive lines)
    * number [=partnumber]
    * item_description
@@ -64,6 +88,29 @@ These variables were extracted 2020-06-30 from the then-master-branch.
  * quonumber
  * language_code
  * ponumber
+ * (billing data)
+   * name
+   * address1
+   * address2
+   * city
+   * state
+   * zipcode
+   * country
+   * contact
+   * phone
+   * email
+ * (shipping data)
+   * shipto (true/false; indicates billing=shipping (false) or separate ones (true))
+   * shiptoname
+   * shiptoaddress1
+   * shiptoaddress2
+   * shiptocity
+   * shiptostate
+   * shiptozipcode
+   * shiptocountry
+   * shiptocontact
+   * shiptophone
+   * shiptoemail
  * (arrays; elements belong to consecutive lines)
    * part
    * service
@@ -155,6 +202,18 @@ These variables were extracted 2020-06-30 from the then-master-branch.
    * remark
    * startdate
    * enddate
+ * (shipping data)
+   * shipto (true/false; indicates billing=shipping (false) or separate ones (true))
+   * shiptoname
+   * shiptoaddress1
+   * shiptoaddress2
+   * shiptocity
+   * shiptostate
+   * shiptozipcode
+   * shiptocountry
+   * shiptocontact
+   * shiptophone
+   * shiptoemail
  * duedate
  * transdate [aka `invdate`]
  * terms
