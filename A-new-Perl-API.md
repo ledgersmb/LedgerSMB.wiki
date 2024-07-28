@@ -44,7 +44,7 @@ The alternative is an API with a single entry point. This entry point is created
         -> sics()
         -> warehouses()
         -> settings()
-     -> contacts()      # involved parties
+     -> entities()      # involved parties
      -> goods()         # goods & services (including inventory?)
      -> timecards()     # time cards
      -> sales()
