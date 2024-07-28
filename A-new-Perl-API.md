@@ -16,9 +16,9 @@ The goal of the new Perl API is to be able to refactor the Perl code away from i
   This functionality is a wrapper around LedgerSMB::Setting->get(), getting all settings at once.
 * LedgerSMB::PGObject  
   This class (role) uses the global state of LedgerSMB::App_State and injects that in each of its derived classes. Other than that, it's a simple wrapper around PGObject::Simple::Role.
-* LedgerSMB::PGDate, LedgerSMB::PGNumber  
+* ~~LedgerSMB::PGDate, LedgerSMB::PGNumber  
   These classes depend on global state from LedgerSMB::App_State for formatting/parsing of input.  
-  Consensus has it that (user-)input parsing and (user-)output formatting belongs elsewhere; these classes serve as database-serializable representations of their in-memory parent classes
+  Consensus has it that (user-)input parsing and (user-)output formatting belongs elsewhere; these classes serve as database-serializable representations of their in-memory parent classes~~
 
 ### Problematic patterns
 
