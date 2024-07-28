@@ -6,9 +6,9 @@ The goal of the new Perl API is to be able to refactor the Perl code away from i
 
 ### Problematic classes
 
-* LedgerSMB::Sysconfig  
+* ~~LedgerSMB::Sysconfig  
   Currently holds the configuration for the entire Perl image.  
-  This class used to require a configuration file in the current directory - which is a big red flag for a library type of setup - but this problem has been addressed with recent changes.
+  This class used to require a configuration file in the current directory - which is a big red flag for a library type of setup - but this problem has been addressed with recent changes.~~
 * LedgerSMB::App_State  
   Holds in its global state the current database connection and the preferences for the currently logged in user. This setup is too restrictive in a library-setup, because a library might want to create multiple connections to the same or different companies.
 * LedgerSMB::Company_Config  
