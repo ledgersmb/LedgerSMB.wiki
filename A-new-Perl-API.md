@@ -41,10 +41,10 @@ The alternative is an API with a single entry point. This entry point is created
         -> users()
         -> COANodes()
         -> GIFIs()
-        -> sics()
         -> warehouses()
         -> settings()
      -> entities()      # involved parties
+        -> sics()
      -> goods()         # goods & services (including inventory?)
      -> timecards()     # time cards
      -> sales()
