@@ -1,4 +1,7 @@
-# Contacts Overview
+# Contacts Overview (Deprecated)
+
+**"Contacts Overview" has been migrated to the book at https://book.ledgersmb.org.**
+
 In lsmb, a "Contact" is either a person, a company or a robot.
 
 The person, company or robot has a uniquely corresponding entity, where it is
@@ -62,7 +65,12 @@ company ┘   |
                  |--business
 ```
 
-# Contact Search
+# Contact Search (Historical)
+
+**"Contacts Search" has been partially migrated to the book at https://book.ledgersmb.org.**
+
+**The remaining text is historical an may not accurately describe how LedgerSMB currently works.**
+
 The lsmb UI provides a Contact Search screen. Each filled-in field tightens
 the filter criteria. Clicking 'Search' without filling any fields in returns
 a list of all Contacts.
