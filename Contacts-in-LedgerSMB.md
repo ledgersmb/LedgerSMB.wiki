@@ -236,11 +236,13 @@ The behaviour of each filter field is as follows:
     * Employee also has enddate but isn't considered
 * Better name: "Account active during - period ending"
 
-# Future
+# Future (Historical)
+
 I wonder if the concept of a Contact's 'Entity Class' being user-selected from a range of options is wrong and misleading? Wouldn't it be better if this was dynamic according to its various properties and attributes?
 
 For example... If an Contact has a user account, it is a 'User'. If it has a vendor credit account, it is a 'Vendor'. If it has an employee record, it is an 'Employee'. It can be all or none of these things at once, so manual selection of just one of the options at any time is wrong.
 
-# Data Duplication
+# Data Duplication (Historical)
+
 * Date of birth is duplicated between person.birthdate and entity_employee.dob - it should only be recorded in the person, being a property of the person rather than the employee.
 * Name is duplicated between entity.name and company.legal_name / person.[first_name|middle_name|last_name].
